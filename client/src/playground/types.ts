@@ -1,5 +1,5 @@
 import type { UiIssue, UiSeverity } from "../state/issuesStore";
-import type { DocumentMeta, RulesetMetadataPayload, RulesetRuleItem } from "../../../shared/src/types";
+import type { DocumentMeta, RulesetMetadataPayload, RulesetRuleItem, RuleSeverityKey } from "../../../shared/src/types";
 import type { AgentSettingsState } from "../agent/config/config";
 
 export type VisibleSeverity = Exclude<UiSeverity, "hint">;
@@ -19,7 +19,7 @@ export type PlaygroundRulesState = {
   items: RulesetRuleItem[];
 };
 
-export type RuleSeverityKey = "error" | "warning" | "info";
+export type { RuleSeverityKey } from "../../../shared/src/types";
 
 export type LoadRulesetMetadata = (params: {
   uri: string | null;

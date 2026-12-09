@@ -2,6 +2,7 @@ export type RunMode = "onType" | "onSave" | "manual";
 export type ValidatorMode = "file" | "tempFile";
 export type FindingSeverity = "error" | "warn" | "info" | "hint";
 export type ValidatorDistribution = "auto" | "internal" | "public";
+export type RuleSeverityKey = "error" | "warning" | "info";
 
 export type AmvFileType = "yaml" | "json" | "jsonc" | "graphql" | "xml" | "unknown";
 

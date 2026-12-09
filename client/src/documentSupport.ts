@@ -17,3 +17,4 @@ export const isA2aAgentCardObject = sharedDocumentSupport.isA2aAgentCardObject;
 export const hasSupportedAmvExtension = sharedDocumentSupport.hasSupportedAmvExtension;
 export const isIgnoredAmvFile = sharedDocumentSupport.isIgnoredAmvFile;
 export const isSupportedAmvDocument = sharedDocumentSupport.isSupportedAmvDocument;
+export const normalizeRuleSeverity = sharedDocumentSupport.normalizeRuleSeverity;

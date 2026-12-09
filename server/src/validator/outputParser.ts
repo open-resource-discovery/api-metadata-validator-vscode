@@ -1,25 +1,6 @@
-import { ValidatorFinding, FindingSeverity } from "../../../shared/src/types";
+import { ValidatorFinding } from "../../../shared/src/types";
 import { asNum, getField, isRecord, normalizeFindingPath, toOptionalScalarString, toScalarString } from "./valueUtils";
-
-function mapSeverity(sev: unknown): FindingSeverity {
-  // Spectral-style: 0 error, 1 warn, 2 info, 3 hint
-  if (typeof sev === "number") {
-    if (sev <= 0) return "error";
-    if (sev === 1) return "warn";
-    if (sev === 2) return "info";
-    return "hint";
-  }
-
-  if (typeof sev === "string") {
-    const s = sev.toLowerCase();
-    if (s === "error") return "error";
-    if (s === "warn" || s === "warning") return "warn";
-    if (s === "info" || s === "information") return "info";
-    return "hint";
-  }
-
-  return "warn";
-}
+import { mapSeverity } from "./findings";
 
 function safePos(pos: unknown, fallback: { line: number; character: number }) {
   const hasColumn =

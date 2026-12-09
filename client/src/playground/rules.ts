@@ -1,12 +1,8 @@
 import type { RulesetRuleItem } from "../../../shared/src/types";
+import { normalizeRuleSeverity } from "../documentSupport";
 import type { RuleSeverityKey } from "./types";
 
-export function normalizeRuleSeverity(severity: RulesetRuleItem["severity"]): RuleSeverityKey | null {
-  if (severity === "error") return "error";
-  if (severity === "warn") return "warning";
-  if (severity === "info") return "info";
-  return null;
-}
+export { normalizeRuleSeverity };
 
 function normalizeFormatKey(value: string): string {
   return String(value ?? "")

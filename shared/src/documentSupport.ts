@@ -1,4 +1,5 @@
 import * as path from "path";
+import type { RulesetRuleItem, RuleSeverityKey } from "./types";
 
 export const SUPPORTED_AMV_EXTENSIONS = new Set([
   ".yaml",
@@ -227,4 +228,11 @@ export function isSupportedAmvDocument(params: { fsPath: string | undefined; tex
   else if (ext === ".edmx") languageId = "xml";
 
   return looksLikeAmvDocument(fsPath, languageId, text);
+}
+
+export function normalizeRuleSeverity(severity: RulesetRuleItem["severity"]): RuleSeverityKey | null {
+  if (severity === "error") return "error";
+  if (severity === "warn") return "warning";
+  if (severity === "info") return "info";
+  return null;
 }

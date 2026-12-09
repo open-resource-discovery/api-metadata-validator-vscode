@@ -1,13 +1,7 @@
-import type { RulesetRuleItem } from "../../../../shared/src/types";
+import type { RulesetRuleItem, RuleSeverityKey } from "../../../../shared/src/types";
+import { normalizeRuleSeverity } from "../../documentSupport";
 
-export type AgentRuleSeverity = "error" | "warning" | "info";
-
-function normalizeRuleSeverity(severity: RulesetRuleItem["severity"]): AgentRuleSeverity | null {
-  if (severity === "error") return "error";
-  if (severity === "warn") return "warning";
-  if (severity === "info") return "info";
-  return null;
-}
+export type AgentRuleSeverity = RuleSeverityKey;
 
 function normalizeFormatKey(value: string): string {
   return String(value ?? "")

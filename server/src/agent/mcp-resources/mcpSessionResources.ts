@@ -1,10 +1,6 @@
 import { getSessionState } from "./mcpSessionState";
 import { MAX_HISTORY_ENTRIES_IN_RESOURCE, capArray } from "../mcp/mcpPayloadLimits";
 
-export function stringifySessionJson(value: unknown): string {
-  return JSON.stringify(value, null, 2);
-}
-
 export function buildSessionOverviewMarkdown(): string {
   return [
     "# API Metadata Validator Session Context",
