@@ -11,7 +11,7 @@ name: Release
         description: Open VSX Registry
         required: false
         type: boolean
-        default: true
+        default: false
       githubRelease:
         description: GitHub Release
         required: false
@@ -171,7 +171,7 @@ jobs:
           fi
           echo "SHA-256 OK: $actual"
       - name: Publish to VS Code Marketplace
-        run: npm exec --no -- vsce publish --no-dependencies --azure-credential --packagePath vsix-download/extension.vsix
+        run: npm exec --no -- vsce publish --azure-credential --packagePath vsix-download/extension.vsix
   openvsx:
     if: github.ref == 'refs/heads/main' && (inputs.openvsx)
     name: Publish to Open VSX
