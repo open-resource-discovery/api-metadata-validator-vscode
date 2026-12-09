@@ -1,0 +1,59 @@
+name: CI
+"on":
+  push:
+    branches:
+      - main
+  pull_request: null
+permissions: {}
+env:
+  npm_config_ignore_scripts: "true"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-test:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install
+        run: npm ci --ignore-scripts
+      - name: Install matching browser revision
+        run: npm run test:ui:install
+      - name: Build
+        run: npm run build
+      - name: Lint
+        run: npm run eslint:ci
+      - name: Unit tests
+        run: npm run test:unit:run
+      - name: Coverage check
+        run: npm run test:coverage:check:run
+      - name: Integration tests
+        run: xvfb-run -a npm run test:integration:run
+      - name: UI tests
+        run: npm run test:ui:run
+      - name: Package VSIX
+        run: npm run package:vsix
+      - name: Verify VSIX
+        run: test -s extension.vsix
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: api-metadata-validator-vscode-vsix
+          path: extension.vsix

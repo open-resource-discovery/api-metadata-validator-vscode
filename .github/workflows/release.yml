@@ -1,0 +1,267 @@
+name: Release
+"on":
+  workflow_dispatch:
+    inputs:
+      marketplace:
+        description: VS Code Marketplace
+        required: false
+        type: boolean
+        default: true
+      openvsx:
+        description: Open VSX Registry
+        required: false
+        type: boolean
+        default: true
+      githubRelease:
+        description: GitHub Release
+        required: false
+        type: boolean
+        default: true
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+permissions: {}
+env:
+  npm_config_ignore_scripts: "true"
+jobs:
+  package:
+    name: Package VSIX
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      digest: ${{ steps.sha256.outputs.digest }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Install matching browser revision
+        run: npm run test:ui:install
+      - name: Read version
+        id: version
+        run: node -e 'const version = require("./package.json").version; if (!/^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$/.test(version)) throw new Error("Invalid release version"); require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT, "version=" + version + "\n");'
+      - name: Build
+        run: npm run build
+      - name: Lint
+        run: npm run eslint:ci
+      - name: Unit tests
+        run: npm run test:unit:run
+      - name: Coverage check
+        run: npm run test:coverage:check:run
+      - name: Integration tests
+        run: xvfb-run -a npm run test:integration:run
+      - name: UI tests
+        run: npm run test:ui:run
+      - name: Package VSIX
+        run: npm run package:vsix
+      - name: Verify VSIX
+        run: test -s extension.vsix
+      - name: Compute VSIX SHA-256
+        id: sha256
+        run: |
+          sha256sum extension.vsix | tee extension.vsix.sha256
+          echo "digest=$(sha256sum extension.vsix | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+      - name: Verify VSIX manifest
+        run: |
+          expected_publisher="open-resource-discovery"
+          expected_id="api-metadata-validator-vscode"
+          expected_version="${{ steps.version.outputs.version }}"
+          # Extract the exact Identity element and parse its attributes with Python's
+          # XML parser so that grep false-positives (substrings, attribute order) are impossible.
+          python3 - <<'PYEOF'
+          import sys, zipfile, xml.etree.ElementTree as ET, os
+          expected = {
+            "Publisher": os.environ["expected_publisher"],
+            "Id":        os.environ["expected_id"],
+            "Version":   os.environ["expected_version"],
+          }
+          with zipfile.ZipFile("extension.vsix") as z:
+            with z.open("extension.vsixmanifest") as f:
+              tree = ET.parse(f)
+          ns = {"v": "http://schemas.microsoft.com/developer/vsx-schema/2011"}
+          identity = tree.find(".//v:Identity", ns)
+          if identity is None:
+            print("ERROR: <Identity> element not found in extension.vsixmanifest", file=sys.stderr)
+            sys.exit(1)
+          errors = []
+          for attr, want in expected.items():
+            got = identity.get(attr, "")
+            if got != want:
+              errors.append(f"  {attr}: expected '{want}', got '{got}'")
+          if errors:
+            print("ERROR: VSIX manifest identity mismatch:\n" + "\n".join(errors), file=sys.stderr)
+            sys.exit(1)
+          print(f"Manifest OK: {expected['Publisher']}.{expected['Id']}@{expected['Version']}")
+          PYEOF
+        env:
+          expected_publisher: open-resource-discovery
+          expected_id: api-metadata-validator-vscode
+          expected_version: ${{ steps.version.outputs.version }}
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vsix-${{ steps.version.outputs.version }}
+          path: |
+            extension.vsix
+            extension.vsix.sha256
+          if-no-files-found: error
+          retention-days: 30
+    if: github.ref == 'refs/heads/main'
+  marketplace:
+    if: github.ref == 'refs/heads/main' && (inputs.marketplace)
+    name: Publish to VS Code Marketplace
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: vscode-marketplace
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Azure login (OIDC, no secrets)
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Download verified VSIX artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: vsix-${{ needs.package.outputs.version }}
+          path: vsix-download
+      - name: Verify VSIX SHA-256
+        run: |
+          actual=$(sha256sum vsix-download/extension.vsix | awk '{print $1}')
+          expected="${{ needs.package.outputs.digest }}"
+          if [ "$actual" != "$expected" ]; then
+            echo "ERROR: VSIX SHA-256 mismatch (expected $expected, got $actual)"
+            exit 1
+          fi
+          echo "SHA-256 OK: $actual"
+      - name: Publish to VS Code Marketplace
+        run: npm exec --no -- vsce publish --no-dependencies --azure-credential --packagePath vsix-download/extension.vsix
+  openvsx:
+    if: github.ref == 'refs/heads/main' && (inputs.openvsx)
+    name: Publish to Open VSX
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: open-vsx
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Download verified VSIX artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: vsix-${{ needs.package.outputs.version }}
+          path: vsix-download
+      - name: Verify VSIX SHA-256
+        run: |
+          actual=$(sha256sum vsix-download/extension.vsix | awk '{print $1}')
+          expected="${{ needs.package.outputs.digest }}"
+          if [ "$actual" != "$expected" ]; then
+            echo "ERROR: VSIX SHA-256 mismatch (expected $expected, got $actual)"
+            exit 1
+          fi
+          echo "SHA-256 OK: $actual"
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npm exec --no -- ovsx publish vsix-download/extension.vsix --pat "$OVSX_PAT"
+  githubRelease:
+    name: GitHub Release
+    needs:
+      - package
+      - marketplace
+      - openvsx
+    if: |-
+      github.ref == 'refs/heads/main' && (always() &&
+      inputs.githubRelease &&
+      needs.package.result == 'success' &&
+      (needs.marketplace.result == 'success' || needs.marketplace.result == 'skipped') &&
+      (needs.openvsx.result == 'success' || needs.openvsx.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Download verified VSIX artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: vsix-${{ needs.package.outputs.version }}
+          path: vsix-download
+      - name: Verify VSIX SHA-256
+        run: |
+          actual=$(sha256sum vsix-download/extension.vsix | awk '{print $1}')
+          expected="${{ needs.package.outputs.digest }}"
+          if [ "$actual" != "$expected" ]; then
+            echo "ERROR: VSIX SHA-256 mismatch (expected $expected, got $actual)"
+            exit 1
+          fi
+          echo "SHA-256 OK: $actual"
+      - name: Create GitHub Release and attach VSIX
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.3.2
+        with:
+          tag_name: v${{ needs.package.outputs.version }}
+          generate_release_notes: true
+          files: |
+            vsix-download/extension.vsix
+            vsix-download/extension.vsix.sha256
+          name: v${{ needs.package.outputs.version }}

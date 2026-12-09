@@ -1,0 +1,1152 @@
+"""
+Exposes a URL that specifies the behaviour of this scalar.
+"""
+directive @specifiedBy(
+  """
+  The URL that specifies the behaviour of this scalar.
+  """
+  url: String!
+) on SCALAR
+
+type AlphanumericThreshold {
+  action: Enumeration
+  color: String
+  criticality: Enumeration
+  descriptions: [Description]
+  displayOrder: Int!
+  xAxisValue: String
+  yAxisValue: String
+}
+
+input AlphanumericThresholdUpdateInput {
+  actionCode: String
+  color: String
+  criticality: CriticalityInput
+  criticalityCode: CriticalityInput
+  descriptions: [DescriptionInput]
+  displayOrder: Int!
+  xAxisValue: String!
+  yAxisValue: String!
+}
+
+type Assessment {
+  assignedObject: [AssignedObject]
+  assignedRoles: [Role]
+  createdOn: SqlTimestamp
+  currency: Enumeration
+  description: Description
+  descriptions: [Description]
+  displayValue: String
+  id: String
+  referenceLanguage: String
+  riskType: RiskType
+  scopeDescriptions: [Description]
+  status: Status
+  updatedOn: SqlTimestamp
+}
+
+"""
+A connection to a list of items.
+"""
+type AssessmentConnection {
+  """
+  a list of edges
+  """
+  edges: [AssessmentEdge]
+
+  """
+  details about this specific page
+  """
+  pageInfo: PageInfo!
+  totalCount: Long!
+}
+
+input AssessmentCreateInput {
+  currency: CurrencyUpdateInput!
+  descriptions: [DescriptionInput]!
+  displayValue: String!
+  riskTypeCode: String!
+}
+
+type AssessmentDetails {
+  descriptions: [Description]
+  displayValue: String
+  id: String
+  status: Status
+}
+
+"""
+An edge in a connection
+"""
+type AssessmentEdge {
+  """
+  The item at the end of the edge
+  """
+  node: Assessment
+
+  """
+  cursor marks a unique position or index into the connection
+  """
+  cursor: String!
+}
+
+input AssessmentFilterInput {
+  allOf: [AssessmentFilterInput]
+  anyOf: [AssessmentFilterInput]
+  createdOn: TimestampFilterInput
+  currency: StringFilterInput
+  displayValue: StringFilterInput
+  id: StringFilterInput
+  joinCondition: FilterJoinCondition
+  longDescription: StringFilterInput
+  riskType: EnumFilter_RiskTypeInput
+  shortDescription: StringFilterInput
+  status: EnumFilter_StatusInput
+  updatedOn: TimestampFilterInput
+}
+
+type AssessmentForTechnicalObject {
+  action: String
+  alphanumericRiskScore: String
+  assessmentId: String
+  assessmentTemplateId: String
+  color: String
+  criticality: Enumeration
+  description: Description
+  displayValue: String
+  riskScore: Float
+  updatedBy: String
+  updatedOn: String
+}
+
+input AssessmentHeaderUpdateInput {
+  currency: CurrencyUpdateInput
+  descriptions: [DescriptionInput]
+  id: String!
+  riskType: RiskType
+  roles: [RoleInputInput]
+  scopeDescriptions: [DescriptionInput]
+  status: Status
+}
+
+input AssessmentSortInput {
+  createdOn: SortDirection
+  displayValue: SortDirection
+  id: SortDirection
+  longDescription: SortDirection
+  riskType: SortDirection
+  shortDescription: SortDirection
+  status: SortDirection
+  updatedOn: SortDirection
+}
+
+type AssessmentTemplate {
+  alphaNumeric: Boolean!
+  alphanumericThresholds: [AlphanumericThreshold]
+  assessmentCount: Int
+  assessmentDetails: [AssessmentDetails]
+  calculationMethod: CalculationMethod
+  description: Description
+  descriptions: [Description]
+  displayValue: String
+  id: String
+  impactThresholdEnabled: Boolean
+  impacts: [Impact]
+  referenceLanguage: String
+  status: Status
+  thresholds: [Threshold]
+  timelineEntries: [TimelineEntry]
+  updatedOn: SqlTimestamp
+  version: Float!
+}
+
+"""
+A connection to a list of items.
+"""
+type AssessmentTemplateConnection {
+  """
+  a list of edges
+  """
+  edges: [AssessmentTemplateEdge]
+
+  """
+  details about this specific page
+  """
+  pageInfo: PageInfo!
+  totalCount: Long!
+}
+
+"""
+An edge in a connection
+"""
+type AssessmentTemplateEdge {
+  """
+  The item at the end of the edge
+  """
+  node: AssessmentTemplate
+
+  """
+  cursor marks a unique position or index into the connection
+  """
+  cursor: String!
+}
+
+input AssessmentTemplateFilterInput {
+  allOf: [AssessmentTemplateFilterInput]
+  anyOf: [AssessmentTemplateFilterInput]
+  calculationMethodAtDimension: EnumFilter_DimensionCalculationInput
+  calculationMethodAtImpact: EnumFilter_ImpactCalculationInput
+  createdOn: TimestampFilterInput
+  displayValue: StringFilterInput
+  id: StringFilterInput
+  isAlphaNumeric: BooleanFilterInput
+  joinCondition: FilterJoinCondition
+  longDescription: StringFilterInput
+  shortDescription: StringFilterInput
+  status: EnumFilter_StatusInput
+  updatedOn: TimestampFilterInput
+  version: IntegerFilterInput
+  weightingEnabledAtDimension: BooleanFilterInput
+  weightingEnabledAtImpact: BooleanFilterInput
+}
+
+input AssessmentTemplateHeaderUpdateInput {
+  calculation: CalculationMethodInput
+  descriptions: [DescriptionInput]
+  id: String!
+  impactThresholdEnabled: Boolean
+}
+
+input AssessmentTemplateInputInput {
+  alphaNumeric: Boolean!
+  calculationMethod: CalculationMethodInput
+  descriptions: [DescriptionInput]!
+  displayValue: String!
+  impactThresholdEnabled: Boolean
+  impacts: [ImpactCreateInput]
+  thresholds: [ThresholdUpdateInput]
+}
+
+input AssessmentTemplateSortInput {
+  calculationMethodAtDimension: SortDirection
+  calculationMethodAtImpact: SortDirection
+  createdOn: SortDirection
+  displayValue: SortDirection
+  id: SortDirection
+  isAlphaNumeric: SortDirection
+  longDescription: SortDirection
+  shortDescription: SortDirection
+  status: SortDirection
+  updatedOn: SortDirection
+  version: SortDirection
+  weightingEnabledAtDimension: SortDirection
+  weightingEnabledAtImpact: SortDirection
+}
+
+type AssignedObject {
+  action: String
+  alphanumericRiskScore: String
+  assessmentTemplateDescriptions: [Description]
+  assessmentTemplateDisplayValue: String
+  assessmentTemplateId: String
+  assessmentTemplateVersion: Float
+  color: String
+  completedImpacts: Int
+  criticality: Enumeration
+  documentsCount: Int
+  questionnaireImpact: [QuestionnaireImpact]
+  riskScore: Float
+  technicalObjectCategory: String
+  technicalObjectDescription: String
+  technicalObjectLabelName: String
+  technicalObjectManufacturer: String
+  technicalObjectNumber: String
+  technicalObjectSsid: String
+  technicalObjectType: String
+  totalImpacts: Int
+  updatedOn: SqlTimestamp
+}
+
+"""
+A connection to a list of items.
+"""
+type AssignedObjectConnection {
+  """
+  a list of edges
+  """
+  edges: [AssignedObjectEdge]
+
+  """
+  details about this specific page
+  """
+  pageInfo: PageInfo!
+  totalCount: Long!
+}
+
+"""
+An edge in a connection
+"""
+type AssignedObjectEdge {
+  """
+  The item at the end of the edge
+  """
+  node: AssignedObject
+
+  """
+  cursor marks a unique position or index into the connection
+  """
+  cursor: String!
+}
+
+type AssignedTechnicalObject {
+  assessmentTemplateId: String
+  assessmentTemplateVersion: Float!
+  number: String!
+  order: Int!
+  ssid: String!
+  type: String!
+}
+
+input AssignmentsFilterInput {
+  action: StringFilterInput
+  assessmentTemplate: StringFilterInput
+  criticalityCode: StringFilterInput
+  impact: StringFilterInput
+  riskScore: StringFilterInput
+  technicalObject: StringFilterInput
+}
+
+input AssignmentsSortInput {
+  assessmentTemplate: SortDirection
+  technicalObject: SortDirection
+}
+
+input BooleanFilterInput {
+  eq: Boolean
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: Boolean
+}
+
+type CalculationMethod {
+  methodAtDimension: DimensionCalculation
+  methodAtImpact: ImpactCalculation
+  weightingAtDimension: Boolean
+  weightingAtImpact: Boolean
+}
+
+input CalculationMethodInput {
+  methodAtDimension: DimensionCalculation
+  methodAtImpact: ImpactCalculation
+  weightingAtDimension: Boolean
+  weightingAtImpact: Boolean
+}
+
+enum ChangeType {
+  CREATED
+  DELETED
+  UPDATED
+}
+
+enum CopyTemplateOptions {
+  COPY_IMPACT_DIMENSION_SCALE
+  COPY_IMPACT_DIMENSION_SCALE_THRESHOLD
+}
+
+input CriticalityInput {
+  code: String!
+  language: String
+  ssid: String!
+  text: String
+}
+
+input CurrencyUpdateInput {
+  code: String
+  ssid: String
+}
+
+type Description {
+  language: String
+  long: String
+  short: String
+}
+
+input DescriptionInput {
+  language: String
+  long: String
+  short: String!
+}
+
+type Dimension {
+  description: Description
+  descriptions: [Description]
+  displayOrder: Int
+  id: String
+  indicatorId: String
+  scales: [Scale]
+  updatedOn: SqlTimestamp
+  weighting: Float
+}
+
+enum DimensionCalculation {
+  ADDITION
+  MULTIPLICATION
+}
+
+input DimensionCreateInput {
+  descriptions: [DescriptionInput]!
+  displayOrder: Int
+  indicatorId: String
+  scales: [ScaleCreateInput]
+  weighting: Float
+}
+
+input DimensionUpdateInput {
+  descriptions: [DescriptionInput]
+  displayOrder: Int
+  id: String!
+  indicatorId: String
+  scales: [ScaleUpdateInput]
+  weighting: Float
+}
+
+type Enumeration {
+  code: String
+  language: String
+  shortText: String
+  ssid: String
+  text: String
+}
+
+input EnumerationInput {
+  code: String
+  language: String
+  shortText: String
+  ssid: String
+  text: String
+}
+
+type Enumerations {
+  list: [EnumerationsData]
+  type: EnumType
+}
+
+type EnumerationsData {
+  code: String
+  languageCode: LanguageCode
+  text: String
+}
+
+input EnumerationsFilterInput {
+  code: StringFilterInput
+  languageCode: EnumFilter_LanguageCodeInput
+  type: EnumFilter_EnumTypeInput
+}
+
+input EnumFilter_DimensionCalculationInput {
+  contains: String
+  eq: DimensionCalculation
+  in: [DimensionCalculation]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: DimensionCalculation
+  nin: [DimensionCalculation]
+}
+
+input EnumFilter_EnumTypeInput {
+  contains: String
+  eq: EnumType
+  in: [EnumType]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: EnumType
+  nin: [EnumType]
+}
+
+input EnumFilter_ImpactCalculationInput {
+  contains: String
+  eq: ImpactCalculation
+  in: [ImpactCalculation]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: ImpactCalculation
+  nin: [ImpactCalculation]
+}
+
+input EnumFilter_LanguageCodeInput {
+  contains: String
+  eq: LanguageCode
+  in: [LanguageCode]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: LanguageCode
+  nin: [LanguageCode]
+}
+
+input EnumFilter_RiskTypeInput {
+  contains: String
+  eq: RiskType
+  in: [RiskType]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: RiskType
+  nin: [RiskType]
+}
+
+input EnumFilter_StatusInput {
+  contains: String
+  eq: Status
+  in: [Status]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: Status
+  nin: [Status]
+}
+
+enum EnumType {
+  CATEGORY_CODE
+  CRITICALITY_CODE
+  CURRENCY
+  RISK_TYPE
+}
+
+enum FilterJoinCondition {
+  AND
+  OR
+}
+
+type Impact {
+  description: Description
+  descriptions: [Description]
+  dimensions: [Dimension]
+  displayOrder: Int
+  id: String
+  thresholds: [Threshold]
+  type: String
+  updatedOn: SqlTimestamp
+  weighting: Float
+}
+
+enum ImpactCalculation {
+  ADDITION
+  MAXIMUM
+  MINIMUM
+  MULTIPLICATION
+}
+
+input ImpactCreateInput {
+  descriptions: [DescriptionInput]!
+  dimensions: [DimensionCreateInput]
+  displayOrder: Int
+  thresholds: [ThresholdInput]
+  type: String
+  weighting: Float
+}
+
+type ImpactThreshold {
+  action: Enumeration
+  color: String
+  criticality: Enumeration
+  descriptions: [Description]
+  displayOrder: Int!
+  impactId: String
+  rangeFrom: Float!
+  rangeTo: Float!
+}
+
+input ImpactThresholdUpdateInput {
+  color: String!
+  descriptions: [DescriptionInput]
+  displayOrder: Int!
+  rangeFrom: Float!
+  rangeTo: Float!
+}
+
+input ImpactUpdateInput {
+  descriptions: [DescriptionInput]
+  dimensions: [DimensionUpdateInput]
+  displayOrder: Int
+  id: String!
+  thresholds: [ThresholdInput]
+  type: String
+  weighting: Float
+}
+
+input IntegerFilterInput {
+  contains: String
+  eq: Int
+  gt: Int
+  gte: Int
+  in: [Int]
+  isNotNull: Boolean
+  isNull: Boolean
+  lt: Int
+  lte: Int
+  ne: Int
+  nin: [Int]
+}
+
+enum LanguageCode {
+  DE
+  EN
+  ES
+  FR
+  JA
+  PT
+  ZH
+}
+
+"""
+Long type
+"""
+scalar Long
+
+"""
+Mutation root
+"""
+type Mutation {
+  """
+  Update Assessment
+  """
+  updateAssessmentHeader(assessment: AssessmentHeaderUpdateInput): Assessment
+
+  """
+  Remove impacts from the assessment template
+  """
+  removeImpacts(assessmentTemplateId: String, impactIds: [String]): [Impact]
+
+  """
+  Delete descriptions for multiple objects with same objectType
+  """
+  deleteObjectDescriptions(
+    Objectdescriptions: [ObjectDescriptionsDeleteInput]
+    objectType: ObjectType
+  ): [ObjectDescriptions]
+
+  """
+  Set the impact numeric thresholds
+  """
+  setImpactNumericThresholds(
+    thresholds: [ImpactThresholdUpdateInput]
+    assessmentTemplateId: String
+    impactId: String
+  ): [ImpactThreshold]
+
+  """
+  Add a new impact to the assessment template
+  """
+  addImpacts(assessmentTemplateId: String, impacts: [ImpactCreateInput]): [Impact]
+
+  """
+  Delete descriptions of an object
+  """
+  deleteDescriptions(descriptions: [DescriptionInput], objectId: String, objectType: ObjectType): [Description]
+
+  """
+  Assign technical objects to an assessment
+  """
+  assignTechnicalObjects(technicalObjects: [TechnicalObjectInput], assessmentId: String): [AssignedTechnicalObject]
+
+  """
+  Create a new Assessment Template
+  """
+  createAssessmentTemplate(assessmentTemplate: AssessmentTemplateInputInput): AssessmentTemplate
+
+  """
+  Edit Assessment Template
+  """
+  updateAssessmentTemplateHeader(assessmentTemplate: AssessmentTemplateHeaderUpdateInput): AssessmentTemplate
+
+  """
+  Remove dimensions from the impact in assessment template
+  """
+  removeDimensions(dimensionIds: [String], assessmentTemplateId: String, impactId: String): [Dimension]
+
+  """
+  Delete an assessment Template
+  """
+  deleteAssessmentTemplate(id: String): Boolean!
+
+  """
+  Update dimensions to the assessment template and impacts
+  """
+  updateDimensions(assessmentTemplateId: String, impactId: String, dimensions: [DimensionUpdateInput]): [Dimension]
+
+  """
+  Assign assessment template to technical objects
+  """
+  assignAssessmentTemplate(
+    assessmentTemplateId: String
+    technicalObjects: [TechnicalObjectInput]
+    assessmentId: String
+  ): [AssignedTechnicalObject]
+
+  """
+  Copy Assessment Template
+  """
+  copyAssessmentTemplate(
+    assessmentTemplateId: String
+    assessmentTemplateDisplayName: String
+    selectedOption: CopyTemplateOptions
+  ): AssessmentTemplate
+
+  """
+  Delete an assessment
+  """
+  deleteAssessment(id: String): Boolean!
+
+  """
+  Release assessment template
+  """
+  releaseAssessmentTemplate(assessmentTemplateId: String): AssessmentTemplate
+
+  """
+  Set the overall numeric thresholds
+  """
+  setOverallNumericThresholds(thresholds: [ThresholdUpdateInput], assessmentTemplateId: String): [Threshold]
+
+  """
+  Remove scales in dimension from the impact in assessment template
+  """
+  removeScales(assessmentTemplateId: String, impactId: String, scaleIds: [String]): [Dimension]
+
+  """
+  remove technical objects from assessment
+  """
+  removeTechnicalObjectsFromAssessment(technicalObjects: [TechnicalObjectInput]): Boolean
+
+  """
+  TO Assessment
+  """
+  technicalObjectAssessment(
+    technicalObjectType: String
+    technicalObjectSsid: String
+    technicalObjectNumber: String
+    assessmentId: String
+    questionnaireImpacts: [QuestionnaireImpactCreateInput]
+  ): AssignedObject
+
+  """
+  Add a new dimension to the assessment template and impact
+  """
+  addDimensions(assessmentTemplateId: String, impactId: String, dimensions: [DimensionCreateInput]): [Dimension]
+
+  """
+  Multiple TO Assessment
+  """
+  assessTechnicalObjects(
+    assessmentTemplateId: String
+    assessmentTemplateVersion: Float
+    technicalObjects: [TechnicalObjectInput]
+    assessmentId: String
+    questionnaireImpacts: [QuestionnaireImpactCreateInput]
+  ): [AssignedObject]
+
+  """
+  Update scales in the assessment template, impact and dimension
+  """
+  updateScales(dimensionId: String, assessmentTemplateId: String, impactId: String, scales: [ScaleUpdateInput]): [Scale]
+
+  """
+  Set the overall alphanumeric thresholds
+  """
+  setOverallAlphanumericThresholds(
+    thresholds: [AlphanumericThresholdUpdateInput]
+    assessmentTemplateId: String
+  ): [AlphanumericThreshold]
+
+  """
+  Update impacts in the assessment template
+  """
+  updateImpacts(assessmentTemplateId: String, impacts: [ImpactUpdateInput]): [Impact]
+
+  """
+  remove technical objects from assessment
+  """
+  removeAssignedTechnicalObjects(
+    technicalObjects: [TechnicalObjectInput]
+    assessmentId: String
+  ): [AssignedTechnicalObject]
+
+  """
+  Create a new Assessment
+  """
+  createAssessment(assessment: AssessmentCreateInput): Assessment
+
+  """
+  Delete assigned assessment templates from TO
+  """
+  removeAssignedTemplate(technicalObjects: [TechnicalObjectInput], assessmentId: String): [AssignedTechnicalObject]
+
+  """
+  Add a new scales to the assessment template, impact and dimension
+  """
+  addScales(dimensionId: String, assessmentTemplateId: String, impactId: String, scales: [ScaleCreateInput]): [Scale]
+}
+
+type ObjectDescriptions {
+  descriptions: [Description]
+  objectId: String
+}
+
+input ObjectDescriptionsDeleteInput {
+  descriptions: [DescriptionInput]!
+  objectId: String!
+}
+
+enum ObjectType {
+  ASSESSMENT
+  ASSESSMENT_SCOPE_DESCRIPTION
+  ASSESSMENT_TEMPLATE
+  DIMENSION
+  DIMENSION_NOTE
+  IMPACT
+  IMPACT_NUMERIC_THRESHOLD
+  OVERALL_ALPHANUMERIC_THRESHOLD
+  OVERALL_NUMERIC_THRESHOLD
+  SCALE
+}
+
+"""
+Information about pagination in a connection.
+"""
+type PageInfo {
+  """
+  When paginating forwards, are there more items?
+  """
+  hasNextPage: Boolean!
+
+  """
+  When paginating backwards, are there more items?
+  """
+  hasPreviousPage: Boolean!
+
+  """
+  When paginating backwards, the cursor to continue.
+  """
+  startCursor: String
+
+  """
+  When paginating forwards, the cursor to continue.
+  """
+  endCursor: String
+}
+
+"""
+Query root
+"""
+type Query {
+  """
+  Get Assessment by ID
+  """
+  assessment(id: String): Assessment
+
+  """
+  Get all the overall suggested thresholds
+  """
+  suggestOverallThresholds(thresholdCount: Int = 2, id: String, version: Float = -1): [Threshold]
+
+  """
+  Get the list of assessments
+  """
+  assessments(
+    """
+    Return the entries matching a filter criteria.
+    """
+    filter: AssessmentFilterInput
+
+    """
+    Return the entries matching the search string. All fields supported in filter are supported in search as well.
+    """
+    search: String
+    offset: Int = 0
+
+    """
+    Return the entries sorted by the specified columns.
+    """
+    orderBy: AssessmentSortInput
+    first: Int = 20
+  ): AssessmentConnection
+
+  """
+  Get the details of a single assessment template
+  """
+  assessmentTemplate(id: String, version: Float = -1): AssessmentTemplate
+
+  """
+  gives the assessments count
+  """
+  assessmentsCount: Int!
+
+  """
+  Get the list of assessment templates
+  """
+  assessmentTemplates(
+    """
+    Return the entries matching a filter criteria.
+    """
+    filter: AssessmentTemplateFilterInput
+
+    """
+    Return the entries matching the search string. All fields supported in filter are supported in search as well.
+    """
+    search: String
+
+    """
+    Number of entries to be skipped before returning the result
+    """
+    offset: Int = 0
+
+    """
+    Return the entries sorted by the specified columns.
+    """
+    orderBy: AssessmentTemplateSortInput
+
+    """
+    Number of entries to be returned
+    """
+    first: Int = 20
+  ): AssessmentTemplateConnection
+
+  """
+  get list of assessments associated to technical object
+  """
+  assessmentDetailsForTechnicalObject(technicalObject: TechnicalObjectInput): [AssessmentForTechnicalObject]
+
+  """
+  gives a Technical object for an assessment
+  """
+  assessmentTechnicalObject(
+    technicalObjectType: String
+    technicalObjectSsid: String
+    assessmentTemplateId: String
+    technicalObjectNumber: String
+    assessmentId: String
+  ): AssignedObject
+
+  """
+  Get technical object assigned to an assessment
+  """
+  assessmentTechnicalObjects(
+    """
+    Return the entries matching a filter criteria.
+    """
+    filter: AssignmentsFilterInput
+
+    """
+    Return the entries matching the search string. All fields supported in filter are supported in search as well.
+    """
+    search: String
+    offset: Int = 0
+
+    """
+    Return the entries sorted by the specified columns.
+    """
+    orderBy: AssignmentsSortInput
+    id: String
+    first: Int = 20
+  ): AssignedObjectConnection
+
+  """
+  Get all the alphanumeric thresholds
+  """
+  getAlphanumericThresholds(
+    assessmentTemplateId: String
+    assessmentTemplateVersion: Float = -1
+  ): [AlphanumericThreshold]
+
+  """
+  Get all the suggested thresholds for impacts
+  """
+  suggestImpactThresholds(thresholdCount: Int = 2, impactIds: [String], id: String, version: Float = -1): [Impact]
+
+  """
+  Get the enumerations
+  """
+  apmEnumerations(
+    """
+    Return the entries matching a filter criteria.
+    """
+    filter: EnumerationsFilterInput
+  ): [Enumerations]
+  assessmentTemplatesCount: Int!
+}
+
+type QuestionnaireDimension {
+  dimensionId: String
+  notes: [Description]
+  questionnaireId: String
+  selectedScaleId: String
+  selectedScaleValue: Float
+}
+
+input QuestionnaireDimensionsCreateInput {
+  dimensionId: String!
+  notes: [DescriptionInput]
+  selectedScaleId: String
+  selectedScaleValue: Float
+}
+
+type QuestionnaireImpact {
+  alphanumericImpactScore: String
+  financialRisk: Float
+  id: String
+  impactScore: Float
+  isComplete: Boolean
+  isRelevant: Boolean
+  questionnaireDimensions: [QuestionnaireDimension]
+}
+
+input QuestionnaireImpactCreateInput {
+  financialRisk: Float
+  impactId: String!
+  isRelevant: Boolean
+  questionnaireDimensions: [QuestionnaireDimensionsCreateInput]!
+}
+
+enum RiskType {
+  CURRENT
+  UNMITIGATED
+}
+
+type Role {
+  roleType: RoleType
+  users: [User]
+}
+
+input RoleInputInput {
+  type: RoleType!
+  userIds: [String]
+}
+
+enum RoleType {
+  APPROVER
+  FACILITATOR
+  MAINTENANCE_PLANNER
+  MAINTENANCE_SUPERVISOR
+  MAINTENANCE_TECHNICIAN
+  OPERATOR
+  RELIABILITY_ENGINEER
+  REQUESTER
+  SUBJECT_MATTER_EXPERT
+}
+
+type Scale {
+  alphaNumericValue: String
+  description: Description
+  descriptions: [Description]
+  displayOrder: Int
+  id: String
+  scaleValue: Float
+  updatedOn: SqlTimestamp
+}
+
+input ScaleCreateInput {
+  alphaNumericValue: String
+  descriptions: [DescriptionInput]
+  displayOrder: Int
+  scaleValue: Float
+}
+
+input ScaleUpdateInput {
+  alphaNumericValue: String
+  description: String
+  descriptions: [DescriptionInput]
+  displayOrder: Int
+  id: String!
+  scaleValue: Float
+}
+
+enum SortDirection {
+  ASC
+  DESC
+}
+
+"""
+Built-in scalar representing a SQL compliant local date-time
+"""
+scalar SqlTimestamp
+
+enum Status {
+  CREATED
+  DELETED
+  IN_PROCESS
+  OBSOLETE
+  RELEASED
+  REOPENED
+}
+
+input StringFilterInput {
+  contains: String
+  eq: String
+  in: [String]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: String
+  nin: [String]
+}
+
+input TechnicalObjectInput {
+  number: String!
+  ssid: String!
+  type: String!
+}
+
+type Threshold {
+  action: Enumeration
+  color: String
+  criticality: Enumeration
+  descriptions: [Description]
+  displayOrder: Int!
+  rangeFrom: Float!
+  rangeTo: Float!
+}
+
+input ThresholdInput {
+  action: EnumerationInput
+  color: String
+  criticality: EnumerationInput
+  descriptions: [DescriptionInput]
+  displayOrder: Int!
+  rangeFrom: Float!
+  rangeTo: Float!
+}
+
+input ThresholdUpdateInput {
+  actionCode: String!
+  color: String!
+  criticality: CriticalityInput
+  descriptions: [DescriptionInput]
+  displayOrder: Int!
+  rangeFrom: Float!
+  rangeTo: Float!
+}
+
+type TimelineEntry {
+  changeType: ChangeType
+  id: String
+  objectId: String
+}
+
+input TimestampFilterInput {
+  after: SqlTimestamp
+  before: SqlTimestamp
+  eq: SqlTimestamp
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: SqlTimestamp
+}
+
+"""
+Use SPQR's SchemaPrinter to remove this from SDL
+"""
+scalar UNREPRESENTABLE
+
+type User {
+  application: String
+  email: String
+  familyName: String
+  givenName: String
+  id: String
+  userName: String
+}

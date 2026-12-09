@@ -1,0 +1,377 @@
+"""Exposes a URL that specifies the behaviour of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behaviour of this scalar."""
+  url: String!
+) on SCALAR
+
+type Assessment {
+  catalogProfile: CatalogFields
+  classDetails: ClassFields
+  contextEnabled: Boolean!
+  contexts: [OperatingContext]
+  createdOn: SqlTimestamp
+  description: Description
+  descriptions: [Description]
+  id: String
+  name: String
+  sourceSystemId: String
+  status: Status
+  updatedOn: SqlTimestamp
+}
+
+"""A connection to a list of items."""
+type AssessmentConnection {
+  """a list of edges"""
+  edges: [AssessmentEdge]
+
+  """details about this specific page"""
+  pageInfo: PageInfo!
+  totalCount: Long!
+}
+
+input AssessmentCreateInput {
+  catalogProfile: CatalogFieldsInput!
+  classDetails: ClassFieldsInput!
+  contextEnabled: Boolean!
+  descriptions: [DescriptionInput]!
+  name: String!
+}
+
+input AssessmentDescriptionInput {
+  descriptions: [DescriptionInput]
+  id: String!
+}
+
+"""An edge in a connection"""
+type AssessmentEdge {
+  """The item at the end of the edge"""
+  node: Assessment
+
+  """cursor marks a unique position or index into the connection"""
+  cursor: String!
+}
+
+input AssessmentFilterInput {
+  classId: StringFilterInput
+  className: StringFilterInput
+  contextName: StringFilterInput
+  createdOn: TimestampFilterInput
+  id: StringFilterInput
+  isContextEnabled: BooleanFilterInput
+  joinCondition: FilterJoinCondition
+  name: StringFilterInput
+  shortDescription: StringFilterInput
+  status: EnumFilter_StatusInput
+  updatedOn: TimestampFilterInput
+}
+
+input AssessmentSortInput {
+  classId: SortDirection
+  className: SortDirection
+  createdOn: SortDirection
+  id: SortDirection
+  isContextEnabled: SortDirection
+  name: SortDirection
+  shortDescription: SortDirection
+  status: SortDirection
+  updatedOn: SortDirection
+}
+
+input AssessmentUpdateStatusInput {
+  id: String!
+  status: Status
+}
+
+type AssessmentUpdateStatusResponse {
+  id: String!
+  status: Status
+  updatedOn: SqlTimestamp
+}
+
+type AssignedFailureMode {
+  causes: [CatalogCodeFields]
+  detectionMethods: [CatalogCodeFields]
+  failureEffects: [CatalogCodeFields]
+  failureMechanisms: [CatalogCodeFields]
+  group: String
+  groupText: String
+  id: String
+  name: String
+  text: String
+  type: CatalogCodeType
+}
+
+type AssignedMaintainableItem {
+  failureModes: [AssignedFailureMode]
+  group: String
+  groupText: String
+  id: String
+  name: String
+  text: String
+  type: CatalogCodeType
+}
+
+input BooleanFilterInput {
+  eq: Boolean
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: Boolean
+}
+
+type CatalogCodeFields {
+  group: String
+  groupText: String
+  id: String
+  name: String
+  text: String
+  type: CatalogCodeType
+}
+
+enum CatalogCodeType {
+  CAUSE
+  DETECTION_METHOD
+  FAILURE_EFFECT
+  FAILURE_MECHANISM
+  FAILURE_MODE
+  MAINTAINABLE_ITEM
+}
+
+type CatalogFields {
+  description: String
+  language: String
+  name: String!
+}
+
+input CatalogFieldsInput {
+  description: String
+  language: String
+  name: String!
+}
+
+type ClassFields {
+  description: String
+  id: String!
+  language: String
+  name: String!
+}
+
+input ClassFieldsInput {
+  description: String
+  id: String!
+  language: String
+  name: String!
+}
+
+type ContextCharacteristics {
+  description: String
+  key: String!
+  name: String!
+  values: [ContextCharacteristicValue]!
+}
+
+input ContextCharacteristicsInput {
+  description: String
+  key: String!
+  name: String!
+  values: [ContextCharacteristicValueInput]!
+}
+
+type ContextCharacteristicValue {
+  description: String
+  value: ObjectScalar
+}
+
+input ContextCharacteristicValueInput {
+  description: String
+  value: ObjectScalar
+}
+
+type DeleteAssessmentResponse {
+  id: String
+}
+
+type Description {
+  language: String!
+  long: String
+  short: String
+}
+
+input DescriptionInput {
+  language: String!
+  long: String
+  short: String!
+}
+
+input EnumFilter_StatusInput {
+  contains: String
+  eq: Status
+  in: [Status]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: Status
+  nin: [Status]
+}
+
+input FailureAssignmentInput {
+  nodes: [String]!
+  parentNode: String
+  parentType: String
+  rootNode: String
+}
+
+input FailureDataInput {
+  assessmentId: String!
+  assignments: [FailureAssignmentInput]!
+  contextId: String!
+}
+
+input FailureModeHierarchyInput {
+  assessmentId: String!
+  contextId: String!
+  failureModeId: String!
+  maintainableItemId: String
+}
+
+type FailureNode {
+  failureModes: [AssignedFailureMode]
+  maintainableItems: [AssignedMaintainableItem]
+  order: [String]
+}
+
+enum FilterJoinCondition {
+  AND
+  OR
+}
+
+"""Long type"""
+scalar Long
+
+"""Mutation root"""
+type Mutation {
+  """Update Assessment description"""
+  updateClassStrategyAssessmentDescription(assessmentDescription: AssessmentDescriptionInput): UpdateDescriptionResponse
+
+  """Add failure data to an assessment"""
+  assignClassStrategyAssessmentFailureData(failureData: FailureDataInput): Response
+
+  """Delete Assessment"""
+  deleteClassStrategyAssessment(id: String): DeleteAssessmentResponse
+
+  """Create a new operating context for an Assessment"""
+  createClassStrategyAssessmentOperatingContext(operatingContext: OperatingContextCreateInput): Response
+
+  """Create a new Assessment"""
+  createClassStrategyAssessment(assessment: AssessmentCreateInput): Response
+
+  """Update Assessment Status"""
+  updateClassStrategyAssessmentStatus(updateAssessmentStatus: AssessmentUpdateStatusInput): AssessmentUpdateStatusResponse
+}
+
+"""Built-in scalar for dynamic values"""
+scalar ObjectScalar
+
+type OperatingContext {
+  characteristics: [ContextCharacteristics]
+  failureNodes: FailureNode
+  id: String
+  name: String
+}
+
+input OperatingContextCreateInput {
+  assessmentId: String!
+  characteristics: [ContextCharacteristicsInput]!
+  name: String!
+}
+
+"""Information about pagination in a connection."""
+type PageInfo {
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: String
+
+  """When paginating forwards, the cursor to continue."""
+  endCursor: String
+}
+
+"""Query root"""
+type Query {
+  """Get list of child nodes of FM assigned to Assessment"""
+  childFailureDataNodesOfClassStrategyAssessment(failureModeHierarchy: FailureModeHierarchyInput): AssignedFailureMode
+
+  """Get the list of assessments """
+  classStrategyAssessments(
+    """Return the entries matching a filter criteria."""
+    filter: AssessmentFilterInput
+
+    """
+    Return the entries matching the search string. All fields supported in filter are supported in search as well.
+    """
+    search: String
+    offset: Int = 0
+
+    """Return the entries sorted by the specified columns."""
+    orderBy: AssessmentSortInput
+    first: Int = 20
+  ): AssessmentConnection
+
+  """Get Assessment by ID"""
+  classStrategyAssessment(id: String): Assessment
+}
+
+type Response {
+  id: String
+  updatedOn: SqlTimestamp
+}
+
+enum SortDirection {
+  ASC
+  DESC
+}
+
+"""Built-in scalar representing a SQL compliant local date-time"""
+scalar SqlTimestamp
+
+enum Status {
+  CREATED
+  DELETED
+  IN_PROCESS
+  OBSOLETE
+  RELEASED
+  REOPENED
+}
+
+input StringFilterInput {
+  contains: String
+  eq: String
+  in: [String]
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: String
+  nin: [String]
+}
+
+input TimestampFilterInput {
+  after: SqlTimestamp
+  before: SqlTimestamp
+  contains: String
+  eq: SqlTimestamp
+  isNotNull: Boolean
+  isNull: Boolean
+  ne: SqlTimestamp
+}
+
+"""Use SPQR's SchemaPrinter to remove this from SDL"""
+scalar UNREPRESENTABLE
+
+type UpdateDescriptionResponse {
+  createdOn: SqlTimestamp
+  descriptions: [Description]
+  id: String!
+  updatedOn: SqlTimestamp
+}
+

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "../dist/test.tsbuildinfo",
+    "outDir": "../dist/test",
+    "rootDir": "./src",
+    "module": "commonjs",
+    "target": "ES2020",
+    "strict": true,
+    "types": ["node", "mocha", "vscode"]
+  },
+  "include": ["src/**/*"]
+}

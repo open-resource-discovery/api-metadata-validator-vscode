@@ -1,0 +1,10 @@
+openapi: 3.0.0
+info:
+  title: Suggestion Test API
+  version: 1.0.0
+  description: "Old description"
+
+# triggerSuggestion -> fake validator emits suggestion
+x-amv-test: triggerSuggestion
+
+paths: {}

@@ -1,0 +1,15 @@
+* text=auto
+*.md text
+*.ts text
+*.js text
+*.json text
+*.css text
+*.scss text
+*.yml text
+*.yaml text
+*.graphql text
+
+# Ensure consistent EOL for shell scripts and PowerShell
+*.sh eol=lf
+*.ps1 eol=crlf
+*.bat eol=crlf
