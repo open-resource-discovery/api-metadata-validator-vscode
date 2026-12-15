@@ -25,18 +25,19 @@ It also includes:
 ## Requirements
 
 - VS Code `1.106.0` or newer
-- Node.js `24` or later and npm `11` or later for local development
-- `@sap/api-metadata-validator` available in the workspace or globally
+- `@sap/api-metadata-validator` installed in the workspace
 
-> **Note:** `@sap/api-metadata-validator` is not yet published to the public npm registry.
-> Until it is, this extension requires the package to be available in your workspace through
-> other means. See [DEVELOPMENT.md](DEVELOPMENT.md) for the first-release checklist.
+## Setup
 
-Recommended workspace setup (once the package is publicly available):
+Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=open-resource-discovery.api-metadata-validator-vscode).
+
+The extension does not bundle the validator. Install it as a development dependency in your project using a registry that provides the package:
 
 ```bash
 npm install --save-dev @sap/api-metadata-validator
 ```
+
+The extension uses whichever npm registry is configured in your project's `.npmrc` or your npm user config.
 
 ## Usage
 
@@ -53,7 +54,14 @@ The API Metadata Validator package API remains the validation source of truth.
 
 ## Development
 
-See [DEVELOPMENT.md](DEVELOPMENT.md) for build instructions, test commands, and the release checklist.
+```bash
+npm ci
+npm run build
+npm run test:unit:run
+npm run package:vsix
+```
+
+Press **F5** in VS Code to launch an Extension Development Host with the extension loaded.
 
 ## Project structure
 

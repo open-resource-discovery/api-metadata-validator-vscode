@@ -228,7 +228,8 @@ components:
 
     assert.strictEqual(missing.code, "amv-validator-not-found");
     assert.strictEqual(missing.severity, "warn");
-    assert.match(missing.message, /Public mode/);
+    assert.match(missing.message, /@sap\/api-metadata-validator/);
+    assert.match(missing.message, /amv\.validator\.command/);
     assert.match(missing.message, /Attempted:/);
   });
 

@@ -592,7 +592,7 @@
     "test:ui:run": "playwright test -c playwright.config.js",
     "test:ui:headed": "npm run build && playwright test -c playwright.config.js --headed",
     "test:ui:install": "playwright install chromium",
-    "package:vsix": "vsce package -o extension.vsix",
+    "package:vsix": "vsce package --dependencies -o extension.vsix",
     "publish:marketplace": "vsce publish --packagePath \"${VSIX_PATH:-extension.vsix}\"",
     "publish:openvsx": "ovsx publish \"${VSIX_PATH:-extension.vsix}\" -p \"$OVSX_PAT\"",
     "eslint": "eslint . --fix",
@@ -604,7 +604,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "minimatch": "^11.0.1",
+    "minimatch": "^11.0.10",
     "tmp": "^0.2.3",
     "vscode-languageclient": "^11.0.1",
     "vscode-languageserver": "^11.0.1",
@@ -615,7 +615,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.28.0",
-    "@sap/api-metadata-validator": "1.0.0",
     "@types/jquery": "4.0.0",
     "@types/mocha": "^10.0.7",
     "@types/node": "^20.11.30",
@@ -638,27 +637,21 @@
   "overrides": {
     "js-yaml@4": "^4.3.2",
     "body-parser": "^2.4.0",
-    "fast-uri": "^3.1.9",
+    "fast-uri@3": "^3.1.9",
     "ip-address": "^10.7.6",
     "follow-redirects": "^1.16.2",
     "hono": "^4.13.16",
     "@hono/node-server": "^2.1.3",
     "serialize-javascript": "^7.1.1",
-    "vscode-languageclient": {
-      "minimatch": "^11.0.1"
-    },
-    "minimatch@10": "11.0.8",
-    "minimatch@9": "11.0.8",
-    "glob@10": "14.0.6",
-    "glob@13": "14.0.6",
+    "minimatch@10": "$minimatch",
     "diff@7": "8.0.3",
     "@vscode/test-cli": {
       "mocha": {
-        "glob": "14.0.6",
-        "minimatch": "11.0.8"
+        "minimatch": "$minimatch"
       }
     },
-    "cross-spawn@>=7.0.0 <=7.1.0": "7.1.2",
-    "glob@>=9.0.0 <14.0.6": "14.0.6"
+    "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+    "glob@>=8.0.0 <14.0.6": "14.0.6",
+    "css-what@>=6.0.0 <8.1.0": "8.1.0"
   }
 }

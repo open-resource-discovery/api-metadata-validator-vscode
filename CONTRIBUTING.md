@@ -32,8 +32,6 @@ The following rule governs code contributions:
 - Due to legal reasons, contributors will be asked to accept a Developer Certificate of Origin (DCO) when they create the first pull request to this project. This happens in an automated fashion during the submission process. SAP uses [the standard DCO text of the Linux Foundation](https://developercertificate.org/).
 - Contributions must follow our [guidelines on AI-generated code](https://github.com/SAP/.github/blob/main/CONTRIBUTING_USING_GENAI.md) in case you are using such tools.
 
-For local development setup, build instructions, and testing, see [DEVELOPMENT.md](./DEVELOPMENT.md).
-
 ## Issues and Planning
 
 - We use GitHub issues to track bugs and enhancement requests.

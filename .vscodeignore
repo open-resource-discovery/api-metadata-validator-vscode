@@ -58,7 +58,5 @@ LICENSES/**
 .gitattributes
 .editorconfig
 .nvmrc
-DEVELOPMENT.md
 CONTRIBUTING.md
-CONTRIBUTING_USING_GENAI.md
 PULL_REQUEST_TEMPLATE.md

@@ -16,13 +16,6 @@
   },
   "packageRules": [
     {
-      "description": "AMV core (runtime validator) – separate PR for explicit review",
-      "matchPackageNames": ["@sap/api-metadata-validator"],
-      "groupName": "AMV core",
-      "automerge": false,
-      "labels": ["dependencies", "amv-core"]
-    },
-    {
       "description": "VS Code API and type definitions – keep in sync with engines.vscode",
       "matchPackageNames": ["@types/vscode"],
       "groupName": "vscode-api",

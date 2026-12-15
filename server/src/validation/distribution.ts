@@ -72,22 +72,21 @@ export function validatorNotFoundFinding(params: {
   workspaceRoot: string | undefined;
   attempted?: string[];
 }): ValidatorFinding {
-  const internalRegistry = params.settings.validator?.internalRegistry ?? "<<internal registry>>";
-  const internalPackage = params.settings.validator?.internalPackage ?? "@sap/api-metadata-validator";
-  const publicPackage = params.settings.validator?.publicPackage ?? "@sap/api-metadata-validator";
+  const { validator } = params.settings;
+  const internal = params.distribution === "internal";
+  const packageName =
+    (internal ? validator?.internalPackage : validator?.publicPackage) ?? "@sap/api-metadata-validator";
+  const registry = internal && validator?.internalRegistry?.trim();
 
   const attempted = params.attempted?.length ? ` Attempted: ${params.attempted.join(", ")}` : "";
 
-  const hint =
-    params.distribution === "internal"
-      ? `Internal mode: ensure workspace .npmrc points to ${internalRegistry} and install ${internalPackage} (npm i -D ${internalPackage}).`
-      : `Public mode: install ${publicPackage} (npm i -D ${publicPackage} or npm i -g ${publicPackage}) and ensure the CLI is in PATH.`;
+  const hint = `Install ${packageName} in this workspace from ${registry || "a registry you have access to"}, or set amv.validator.command to your validator executable.`;
 
   return {
     code: "amv-validator-not-found",
     severity: "warn",
     source: params.uri,
     range: { start: { line: 0, character: 0 }, end: { line: 0, character: 1 } },
-    message: `${PRODUCT_NAME} not found.${attempted} ${hint}`,
+    message: `${PRODUCT_NAME} not found. ${hint}${attempted}`,
   };
 }
