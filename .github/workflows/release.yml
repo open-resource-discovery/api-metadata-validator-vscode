@@ -7,11 +7,6 @@ name: Release
         required: false
         type: boolean
         default: true
-      openvsx:
-        description: Open VSX Registry
-        required: false
-        type: boolean
-        default: false
       githubRelease:
         description: GitHub Release
         required: false
@@ -50,7 +45,9 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
-          cache: npm
+          package-manager-cache: false
+      - name: Install pinned npm
+        run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
       - name: Install dependencies
         run: npm ci --ignore-scripts
       - name: Install matching browser revision
@@ -81,9 +78,6 @@ jobs:
           echo "digest=$(sha256sum extension.vsix | awk '{print $1}')" >> "$GITHUB_OUTPUT"
       - name: Verify VSIX manifest
         run: |
-          expected_publisher="open-resource-discovery"
-          expected_id="api-metadata-validator-vscode"
-          expected_version="${{ steps.version.outputs.version }}"
           # Extract the exact Identity element and parse its attributes with Python's
           # XML parser so that grep false-positives (substrings, attribute order) are impossible.
           python3 - <<'PYEOF'
@@ -172,66 +166,20 @@ jobs:
           echo "SHA-256 OK: $actual"
       - name: Publish to VS Code Marketplace
         run: npm exec --no -- vsce publish --azure-credential --packagePath vsix-download/extension.vsix
-  openvsx:
-    if: github.ref == 'refs/heads/main' && (inputs.openvsx)
-    name: Publish to Open VSX
-    needs: package
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment: open-vsx
-    permissions:
-      contents: read
-      actions: read
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-          ref: ${{ github.sha }}
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "26"
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-      - name: Download verified VSIX artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: vsix-${{ needs.package.outputs.version }}
-          path: vsix-download
-      - name: Verify VSIX SHA-256
-        run: |
-          actual=$(sha256sum vsix-download/extension.vsix | awk '{print $1}')
-          expected="${{ needs.package.outputs.digest }}"
-          if [ "$actual" != "$expected" ]; then
-            echo "ERROR: VSIX SHA-256 mismatch (expected $expected, got $actual)"
-            exit 1
-          fi
-          echo "SHA-256 OK: $actual"
-      - name: Publish to Open VSX
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npm exec --no -- ovsx publish vsix-download/extension.vsix --pat "$OVSX_PAT"
   githubRelease:
     name: GitHub Release
     needs:
       - package
       - marketplace
-      - openvsx
     if: |-
       github.ref == 'refs/heads/main' && (always() &&
       inputs.githubRelease &&
       needs.package.result == 'success' &&
-      (needs.marketplace.result == 'success' || needs.marketplace.result == 'skipped') &&
-      (needs.openvsx.result == 'success' || needs.openvsx.result == 'skipped'))
+      (needs.marketplace.result == 'success' || needs.marketplace.result == 'skipped'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
-      actions: read
     defaults:
       run:
         shell: bash

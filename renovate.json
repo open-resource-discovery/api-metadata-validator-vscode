@@ -53,7 +53,7 @@
     },
     {
       "description": "VSCE packaging tool – controls VSIX build; keep controlled",
-      "matchPackageNames": ["@vscode/vsce", "ovsx"],
+      "matchPackageNames": ["@vscode/vsce"],
       "groupName": "vsix-packaging",
       "automerge": false,
       "labels": ["dependencies", "packaging"]

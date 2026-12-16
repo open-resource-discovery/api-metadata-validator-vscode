@@ -2,15 +2,17 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [unreleased]
+## [Unreleased]
+
+## [0.0.2]
 
 ### Changed
 
 - Updated MCP, API Metadata Validator, validation, packaging, and test-tooling dependencies and pinned patched transitive versions for the reported security advisories.
-- Migrated vscode-languageclient and vscode-languageserver to version 11 while retaining the existing VS Code minimum; development tooling requires Node.js 22 or later.
+- Migrated vscode-languageclient and vscode-languageserver to version 11 while retaining the existing VS Code minimum; development tooling requires Node.js 24 or later.
 - Added TypeScript compatibility shims for the version 11 exports maps and corrected the LogOutputChannel creation options.
 - Added Renovate dependency grouping and GHES-compatible artifact version limits.
-- CI/CD and npm install-policy changes are handled in the separate hardening PR.
+- Publishes one verified VSIX to VS Code Marketplace and GitHub Releases. Marketplace authentication uses Azure OIDC.
 
 ### Added
 

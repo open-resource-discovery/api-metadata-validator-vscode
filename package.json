@@ -3,7 +3,7 @@
   "displayName": "API Metadata Validator",
   "description": "Validate OpenAPI, AsyncAPI, ORD, GraphQL, EDMX, CSN Interop, A2A Agent Cards, and MCP Server Cards locally in VS Code using @sap/api-metadata-validator.",
   "publisher": "open-resource-discovery",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "license": "Apache-2.0",
   "engines": {
@@ -593,8 +593,6 @@
     "test:ui:headed": "npm run build && playwright test -c playwright.config.js --headed",
     "test:ui:install": "playwright install chromium",
     "package:vsix": "vsce package --dependencies -o extension.vsix",
-    "publish:marketplace": "vsce publish --packagePath \"${VSIX_PATH:-extension.vsix}\"",
-    "publish:openvsx": "ovsx publish \"${VSIX_PATH:-extension.vsix}\" -p \"$OVSX_PAT\"",
     "eslint": "eslint . --fix",
     "eslint:ci": "eslint .",
     "prettier": "prettier --write \"**/*.{json,yml,yaml,md,js,mjs,ts}\"",
@@ -615,6 +613,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.28.0",
+    "@playwright/test": "1.65.1",
     "@types/jquery": "4.0.0",
     "@types/mocha": "^10.0.7",
     "@types/node": "^20.11.30",
@@ -623,16 +622,15 @@
     "@types/which": "^3.0.4",
     "@vscode/test-cli": "^0.0.15",
     "@vscode/test-electron": "^3.1.0",
-    "@vscode/vsce": "^4.1.1",
+    "@vscode/vsce": "4.1.1",
+    "c8": "^11.0.0",
     "eslint": "^9.28.0",
     "globals": "^17.4.0",
     "mocha": "^10.8.2",
-    "ovsx": "^0.10.0",
     "prettier": "^3.8.1",
+    "rc-config-loader": "4.2.0",
     "typescript": "^5.5.0",
-    "typescript-eslint": "^8.73.0",
-    "c8": "^11.0.0",
-    "@playwright/test": "1.65.1"
+    "typescript-eslint": "^8.73.0"
   },
   "overrides": {
     "js-yaml@4": "^4.3.2",
