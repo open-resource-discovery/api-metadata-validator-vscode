@@ -1,7 +1,7 @@
 [![REUSE status](https://api.reuse.software/badge/github.com/open-resource-discovery/api-metadata-validator-vscode)](https://api.reuse.software/info/github.com/open-resource-discovery/api-metadata-validator-vscode)
 [![CI](https://github.com/open-resource-discovery/api-metadata-validator-vscode/actions/workflows/ci.yml/badge.svg)](https://github.com/open-resource-discovery/api-metadata-validator-vscode/actions/workflows/ci.yml)
 
-# API Metadata Validator for VS Code
+# VSCode Plugin for API Metadata Validator
 
 Validate API metadata documents directly in VS Code.
 
@@ -70,10 +70,6 @@ Press **F5** in VS Code to launch an Extension Development Host with the extensi
 - `shared/` — shared contracts and document support types
 - `examples/` — sample valid and invalid documents
 
-## Open source hygiene
-
-This repository uses Apache-2.0 and REUSE.
-
 ## Security
 
 Please see [SECURITY.md](SECURITY.md).
@@ -86,3 +82,9 @@ Please see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Install dependencies from the committed lockfile with `npm ci`.
 Dependency lifecycle scripts are disabled; repository build and development commands invoke their required steps explicitly.
+
+## License
+
+Copyright 2026 SAP SE or an SAP affiliate company and Open Resource Discovery contributors.
+
+This project is licensed under the [Apache License 2.0](LICENSE). See the [REUSE report](https://api.reuse.software/info/github.com/open-resource-discovery/api-metadata-validator-vscode) for copyright and licensing information, including third-party components.
