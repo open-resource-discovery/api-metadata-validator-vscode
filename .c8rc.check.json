@@ -1,0 +1,22 @@
+{
+  "all": true,
+  "check-coverage": true,
+  "lines": 70,
+  "functions": 60,
+  "branches": 50,
+  "statements": 70,
+  "include": [
+    "dist/shared/**/*.js",
+    "dist/server/config/**/*.js",
+    "dist/server/validation/**/*.js",
+    "dist/server/validator/**/*.js",
+    "dist/client/extension/fixText.js",
+    "dist/client/agent/config/llmConfig.js",
+    "dist/client/agent/native/input.js",
+    "dist/client/agent/native/toolPayload.js",
+    "dist/client/agent/mcp/mcpConfig.js",
+    "dist/server/agent/mcp/mcpPayloadLimits.js",
+    "dist/server/agent/mcp-resources/**/*.js"
+  ],
+  "exclude": ["dist/shared/types.js", "dist/shared/src/types.js"]
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "automerge": false,
+  "commitMessagePrefix": "chore(deps):",
+  "semanticCommits": "enabled",
+  "schedule": ["before 6am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "VS Code API and type definitions – keep in sync with engines.vscode",
+      "matchPackageNames": ["@types/vscode"],
+      "groupName": "vscode-api",
+      "automerge": false,
+      "labels": ["dependencies", "vscode-api"],
+      "enabled": true
+    },
+    {
+      "description": "MCP and LSP runtime packages – grouped for coordinated testing",
+      "matchPackageNames": [
+        "@modelcontextprotocol/sdk",
+        "vscode-languageclient",
+        "vscode-languageserver",
+        "vscode-languageserver-textdocument",
+        "vscode-uri"
+      ],
+      "groupName": "runtime-lsp-mcp",
+      "automerge": false,
+      "labels": ["dependencies", "runtime"]
+    },
+    {
+      "description": "Other runtime dependencies",
+      "matchPackageNames": ["minimatch", "tmp", "which", "zod"],
+      "matchDepTypes": ["dependencies"],
+      "groupName": "runtime-misc",
+      "automerge": false,
+      "labels": ["dependencies", "runtime"]
+    },
+    {
+      "description": "Playwright: test package and container image must stay in sync",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright",
+      "automerge": false,
+      "labels": ["dependencies", "playwright"]
+    },
+    {
+      "description": "VSCE packaging tool – controls VSIX build; keep controlled",
+      "matchPackageNames": ["@vscode/vsce"],
+      "groupName": "vsix-packaging",
+      "automerge": false,
+      "labels": ["dependencies", "packaging"]
+    },
+    {
+      "description": "VS Code test tooling",
+      "matchPackageNames": ["@vscode/test-cli", "@vscode/test-electron"],
+      "groupName": "vscode-test-tooling",
+      "automerge": false,
+      "labels": ["dependencies", "testing"]
+    },
+    {
+      "description": "ESLint monorepo – config changes must be tested together",
+      "matchPackageNames": ["eslint", "@eslint/js", "globals", "typescript-eslint"],
+      "groupName": "eslint",
+      "automerge": false,
+      "labels": ["dependencies", "linting"]
+    },
+    {
+      "description": "TypeScript – major version requires build/type validation",
+      "matchPackageNames": ["typescript"],
+      "automerge": false,
+      "separateMajorMinor": true,
+      "labels": ["dependencies", "typescript"]
+    },
+    {
+      "description": "Test tooling (mocha, c8, @types/mocha)",
+      "matchPackageNames": ["mocha", "c8", "@types/mocha"],
+      "groupName": "test-tooling",
+      "automerge": false,
+      "labels": ["dependencies", "testing"]
+    },
+    {
+      "description": "GitHub Actions – major updates separate",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "automerge": false,
+      "separateMajorMinor": true,
+      "labels": ["dependencies", "github-actions"]
+    },
+    {
+      "description": "Artifact actions – grouped for coordinated updates",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["actions/upload-artifact", "actions/download-artifact"],
+      "groupName": "artifact-actions",
+      "automerge": false,
+      "labels": ["dependencies", "github-actions"]
+    },
+    {
+      "description": "Major version updates always separate and require explicit review",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major-update"]
+    }
+  ]
+}

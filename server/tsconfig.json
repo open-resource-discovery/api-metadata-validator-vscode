@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "../dist/server.tsbuildinfo",
+    "outDir": "../dist/server",
+    "rootDir": "./src",
+    "module": "commonjs",
+    "target": "ES2020",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "vscode-jsonrpc": ["../node_modules/vscode-jsonrpc/lib/common/api"],
+      "vscode-jsonrpc/node": ["../node_modules/vscode-jsonrpc/lib/node/main"],
+      "vscode-languageserver-protocol": ["../node_modules/vscode-languageserver-protocol/lib/common/api"],
+      "vscode-languageserver-protocol/node": ["../node_modules/vscode-languageserver-protocol/lib/node/main"],
+      "vscode-languageserver/node": ["./typings/vscode-languageserver-node"]
+    }
+  },
+  "references": [{ "path": "../shared" }],
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,9 @@
+openapi: 3.0.0
+info:
+  title: Second Test API
+  version: 1.0.0
+
+# triggerError -> fake validator emits test-rule
+x-amv-test: triggerError
+
+paths: {}

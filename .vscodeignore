@@ -1,0 +1,62 @@
+# Runtime includes compiled JavaScript, resources and production npm dependencies.
+# Everything else is excluded.
+
+# Source directories (not compiled output)
+shared/
+server/
+client/
+test/
+
+# Test compiled output
+dist/test/**
+
+# TypeScript incremental build cache
+**/*.tsbuildinfo
+
+# Coverage output
+coverage/**
+
+# Playwright output
+playwright-report/**
+test-results/**
+
+# VS Code test runner cache
+.vscode-test/**
+.vscode-test.js
+
+# Development configuration
+eslint.config.mjs
+prettier.config.*
+.prettierrc*
+.prettierignore
+playwright.config.js
+tsconfig*.json
+.eslintrc*
+.c8rc*.json
+
+# CI/CD
+.github/**
+
+# Development scripts
+scripts/**
+
+# vsce includes only the production dependency tree. The extension uses unbundled JS.
+*.vsix
+
+# Editor settings
+.vscode/**
+
+# Claude settings
+.claude/**
+
+# License metadata (kept at root: LICENSE)
+REUSE.toml
+LICENSES/**
+
+# Misc development files
+.gitignore
+.gitattributes
+.editorconfig
+.nvmrc
+CONTRIBUTING.md
+PULL_REQUEST_TEMPLATE.md

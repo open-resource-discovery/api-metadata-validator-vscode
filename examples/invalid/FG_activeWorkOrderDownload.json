@@ -1,0 +1,474 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "The Active Work Order Download connector enables customers, suppliers, and/or MSP partner administrators to download active work orders from SAP Fieldglass.",
+    "version": "1.0.0",
+    "title": "Active Work Order Download",
+    "termsOfService": "https://www.fieldglass.net/TermsOfUse.en_US.pdf",
+    "contact": {
+      "name": "SAP Fieldglass",
+      "url": "https://www.fieldglass.com",
+      "email": "Fieldglass_API@sap.com"
+    },
+    "license": {
+      "name": "SAP Fieldglass",
+      "url": "https://www.fieldglass.net/TermsOfUse.en_US.pdf"
+    }
+  },
+  "x-servers": [
+    {
+      "url": "https://{hostname}/api/{suffix}",
+      "description": "REST API",
+      "templates": {
+        "hostname": {
+          "enum": ["www.fieldglass.net"],
+          "default": "www.fieldglass.net",
+          "description": "The SAP Fieldglass region where the SAP Fieldglass APIs are used."
+        },
+        "suffix": {
+          "enum": ["vc"],
+          "default": "vc",
+          "description": "The suffix for the URL."
+        }
+      }
+    }
+  ],
+  "x-sap-shortText": "Download Active Work Orders from SAP Fieldglass.",
+  "host": "sandbox.api.sap.com",
+  "basePath": "/fieldglass/api/vc/connector",
+  "schemes": ["https"],
+  "securityDefinitions": {
+    "OAuth2": {
+      "type": "oauth2",
+      "description": "To use this REST API, you need to get OAuth client credentials (user credentials and client-specific application key) from an SAP Fieldglass account representative. After that, you need to pass the obtained client credentials to the SAP Fieldglass token endpoint to obtain an access token.",
+      "flow": "application",
+      "tokenUrl": "https://api1.fgvms.com/api/oauth2/v2.0/token?grant_type=client_credentials",
+      "scopes": {
+        "user": "Work Order"
+      }
+    }
+  },
+  "security": [
+    {
+      "OAuth2": ["user"]
+    }
+  ],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/Active Work Order Download": {
+      "get": {
+        "tags": ["Active Work Order Download"],
+        "summary": "The Active Work Order Download connector enables customers, suppliers, and/or MSP partner administrators to download active work orders from SAP Fieldglass.",
+        "description": "",
+        "operationId": "Active Work Order Download",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Only required for production access when using SAP Fieldglass.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "X-ApplicationKey",
+            "in": "header",
+            "description": "The company-specific key provided by SAP Fieldglass for API access. Required for production access.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "schema": {
+              "$ref": "#/definitions/Data"
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Error": {
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "fields": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "Data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Remit to Address Code": {
+            "type": "string",
+            "description": "Code as assigned to the RTA by Supplier.",
+            "maxLength": 100
+          },
+          "Last Modified Date": {
+            "type": "string",
+            "format": "date",
+            "description": "Last Modified Date"
+          },
+          "Cost Allocation amount": {
+            "type": "integer",
+            "format": "float",
+            "description": "Amount to be allocated to cost center."
+          },
+          "Task Code": {
+            "type": "string",
+            "description": "Task code",
+            "maxLength": 100
+          },
+          "AP Code": {
+            "type": "string",
+            "description": "Accounts Payable (AP) code associated to SOW.\nCompany configuration ?AP Code Required? must be turned on\nfor Services. Custom Lookup for AP Code Selection Type must\nexist.",
+            "maxLength": 100
+          },
+          "Worker First Name": {
+            "type": "string",
+            "description": "Worker?s First Name",
+            "maxLength": 100
+          },
+          "Spend to Date": {
+            "type": "integer",
+            "format": "float",
+            "description": "Amount spent to date"
+          },
+          "Estimated Expenses Percentage": {
+            "type": "integer",
+            "format": "float",
+            "description": "Indicates any estimated expenses percentage."
+          },
+          "Vendor Name": {
+            "type": "string",
+            "description": "Supplier Name",
+            "maxLength": 100
+          },
+          "Bill Rate": {
+            "type": "integer",
+            "format": "float",
+            "description": "Worker?s Bill Rate which is associated to the Rate Unit\nlisted in the next field."
+          },
+          "Total Estimated Hours": {
+            "type": "integer",
+            "format": "float",
+            "description": "Indicates total estimated hours for work order."
+          },
+          "Worker Last Name": {
+            "type": "string",
+            "description": "Worker?s Last Name",
+            "maxLength": 100
+          },
+          "Start Date": {
+            "type": "string",
+            "format": "date",
+            "description": "Start Date of Work Order"
+          },
+          "Currency": {
+            "type": "string",
+            "description": "Currency designation",
+            "maxLength": 3
+          },
+          "Job Posting Title": {
+            "type": "string",
+            "description": "Job Posting Title",
+            "maxLength": 100
+          },
+          "Worker ID": {
+            "type": "string",
+            "description": "SAP Fieldglass Worker ID",
+            "maxLength": 14
+          },
+          "Site Zip/Postal Code": {
+            "type": "string",
+            "description": "Site ZIP Code or Postal code",
+            "maxLength": 20
+          },
+          "Committed spend": {
+            "type": "integer",
+            "format": "float",
+            "description": "Amount of committed spend"
+          },
+          "Site Country": {
+            "type": "string",
+            "description": "Site Country ISO Code",
+            "maxLength": 3
+          },
+          "Status": {
+            "type": "string",
+            "description": "Status of the Work Order",
+            "maxLength": 20
+          },
+          "Cost Center Code": {
+            "type": "string",
+            "description": "Cost Center Code in SAP Fieldglass. \nPrimary Cost Center only.",
+            "maxLength": 200
+          },
+          "Hours per Day": {
+            "type": "integer",
+            "format": "float",
+            "description": "Indicates Hours per Day"
+          },
+          "Maximum Expense": {
+            "type": "integer",
+            "format": "float",
+            "description": "Maximum amount for expenses"
+          },
+          "Vendor Code": {
+            "type": "string",
+            "description": "SAP Fieldglass Supplier code",
+            "maxLength": 4
+          },
+          "End Date": {
+            "type": "string",
+            "format": "date",
+            "description": "End Date of Work Order"
+          },
+          "Site Code": {
+            "type": "string",
+            "description": "Site Code",
+            "maxLength": 100
+          },
+          "Adjustments applies to estimated spend Percentage": {
+            "type": "integer",
+            "format": "float",
+            "description": "Indicates any adjustments applied to spend percentage."
+          },
+          "Site City": {
+            "type": "string",
+            "description": "Site City",
+            "maxLength": 50
+          },
+          "Rate Category/UOM": {
+            "type": "string",
+            "description": "Rate category for Bill Rate with unit of measure.",
+            "maxLength": 100
+          },
+          "Hours for Committed Spend": {
+            "type": "integer",
+            "format": "float",
+            "description": "Number of hours entered by the WO/WOR creator"
+          },
+          "Site State/Province": {
+            "type": "string",
+            "description": "Site State or Province",
+            "maxLength": 50
+          },
+          "Activation Date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date this Work Order was activated"
+          },
+          "Auto Register": {
+            "type": "string",
+            "description": "Indicates if auto register of workers is set.",
+            "maxLength": 3
+          },
+          "Job Posting Owner Employee ID": {
+            "type": "string",
+            "description": "Employee ID of JP owner",
+            "maxLength": 50
+          },
+          "Average rate used to calculate spend": {
+            "type": "integer",
+            "format": "float",
+            "description": "Calculated average rate for work order"
+          },
+          "Cost Center Name": {
+            "type": "string",
+            "description": "Cost Center Name in SAP Fieldglass. \nPrimary Cost Center only.",
+            "maxLength": 200
+          },
+          "Site Address 1": {
+            "type": "string",
+            "description": "Site Address 1",
+            "maxLength": 600
+          },
+          "Cumulative Committed Spend": {
+            "type": "integer",
+            "format": "float",
+            "description": "Amount accumulated for committed spend for work order(s)."
+          },
+          "Site Address 2": {
+            "type": "string",
+            "description": "Site Address 2",
+            "maxLength": 600
+          },
+          "Work Order ID": {
+            "type": "string",
+            "description": "Work Order ID",
+            "maxLength": 14
+          },
+          "Legal Entity": {
+            "type": "string",
+            "description": "Legal Entity code associated to Work Order or SOW.\nCompany configuration ?Enable Legal Entity? must be turned on\nfor Contingent and/or Services: Work Orders and Workers.",
+            "maxLength": 100
+          },
+          "Purchase Order Number": {
+            "type": "string",
+            "description": "PO Number",
+            "maxLength": 100
+          },
+          "Days for Committed Spend": {
+            "type": "integer",
+            "format": "float",
+            "description": "Number of days entered by the WO/WOR creator"
+          },
+          "Hours per Week": {
+            "type": "integer",
+            "format": "float",
+            "description": "Indicates Hours per Week"
+          },
+          "Business Unit Name": {
+            "type": "string",
+            "description": "Business Unit Name",
+            "maxLength": 100
+          },
+          "Site Name": {
+            "type": "string",
+            "description": "Site Name",
+            "maxLength": 100
+          },
+          "External ID": {
+            "type": "string",
+            "description": "An external Work Order identifier used by the client for\ntracking purposes.",
+            "maxLength": 100
+          },
+          "Cost Allocation percentage": {
+            "type": "integer",
+            "format": "float",
+            "description": "Percentage to allocate to cost center."
+          },
+          "[c] custom field name": {
+            "type": "string",
+            "description": "Custom fields may be included in download per the request of\nthe company.\nCustom fields from the following Modules may be included in\nthe download:\nBusiness Unit\nBuyer\nCost Center\nJob Posting\nJob Seeker\nSecurity Information\nSOW Worker\nSupplier\nWork Order\nWork Order Revision\nWorker\nWorker User Person\nIf there are many custom fields, there will be many\ncolumns."
+          },
+          "Work Order Create Date": {
+            "type": "string",
+            "format": "date",
+            "description": "Creation date of work order"
+          },
+          "Work Order Submit Date": {
+            "type": "string",
+            "format": "date",
+            "description": "Submit date of work order"
+          },
+          "Billable per diem": {
+            "type": "integer",
+            "format": "float",
+            "description": "Amount that is billable per day"
+          },
+          "Purchase Unit Code": {
+            "type": "string",
+            "description": "Code of Purchase Unit\nCompany configuration ?Enable Purchase Unit? must be enabled.\nThe User Role Permission ?Purchase Unit - View? must be\nenabled to view this information.",
+            "maxLength": 100
+          },
+          "Purchase Unit": {
+            "type": "string",
+            "description": "Name of Purchase Unit\nCompany configuration ?Enable Purchase Unit? must be enabled.\nThe User Role Permission ?Purchase Unit - View? must be\nenabled to view this information.",
+            "maxLength": 100
+          },
+          "Estimated Additional Spend Percentage": {
+            "type": "integer",
+            "format": "float",
+            "description": "Indicates any Additional Estimated Spend Percentage."
+          },
+          "Revision Number": {
+            "type": "number",
+            "description": "Work Order Revision Number"
+          },
+          "Task Name": {
+            "type": "string",
+            "description": "Name of task code",
+            "maxLength": 100
+          },
+          "Job Posting Owner": {
+            "type": "string",
+            "description": "Name of JP owner",
+            "maxLength": 100
+          },
+          "Business Unit Code": {
+            "type": "string",
+            "description": "Business Unit Code",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "Average rate used to calculate spend",
+          "Bill Rate",
+          "Business Unit Code",
+          "Business Unit Name",
+          "Committed spend",
+          "Cost Center Code",
+          "Cost Center Name",
+          "Cumulative Committed Spend",
+          "Currency",
+          "End Date",
+          "Hours per Day",
+          "Hours per Week",
+          "Job Posting Owner",
+          "Job Posting Title",
+          "Last Modified Date",
+          "Rate Category/UOM",
+          "Revision Number",
+          "Site Code",
+          "Site Name",
+          "Spend to Date",
+          "Start Date",
+          "Status",
+          "Total Estimated Hours",
+          "Vendor Code",
+          "Vendor Name",
+          "Work Order Create Date",
+          "Work Order ID",
+          "Worker First Name",
+          "Worker Last Name"
+        ]
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "SAP Fieldglass Connector Library",
+    "url": "https://help.sap.com/viewer/9cfd5c12ee3046d59453e73974f9c4b7/cloud/en-US/fd195f4b26084bda851c568e2db357a2.html"
+  }
+}

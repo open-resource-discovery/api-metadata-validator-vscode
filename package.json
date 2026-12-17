@@ -1,0 +1,655 @@
+{
+  "name": "api-metadata-validator-vscode",
+  "displayName": "API Metadata Validator",
+  "description": "Validate OpenAPI, AsyncAPI, ORD, GraphQL, EDMX, CSN Interop, A2A Agent Cards, and MCP Server Cards locally in VS Code using @sap/api-metadata-validator.",
+  "publisher": "open-resource-discovery",
+  "version": "0.0.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.106.0",
+    "node": ">=24"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-resource-discovery/api-metadata-validator-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/open-resource-discovery/api-metadata-validator-vscode/issues"
+  },
+  "homepage": "https://github.com/open-resource-discovery/api-metadata-validator-vscode#readme",
+  "keywords": [
+    "api",
+    "metadata",
+    "validator",
+    "openapi",
+    "asyncapi",
+    "ord",
+    "graphql",
+    "edmx",
+    "csn interop",
+    "a2a agent cards",
+    "mcp server cards",
+    "lint",
+    "vscode",
+    "vscode-extension",
+    "api-metadata",
+    "mcp"
+  ],
+  "main": "./dist/client/extension.js",
+  "activationEvents": [
+    "onView:amvPlaygroundView",
+    "onView:amvSidebarPlaygroundView",
+    "onStartupFinished",
+    "onCommand:amv.validateActiveFile",
+    "onCommand:amv.validateWorkspace",
+    "onLanguage:yaml",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:graphql",
+    "onLanguage:xml",
+    "workspaceContains:**/*.graphql",
+    "workspaceContains:**/*.gql",
+    "workspaceContains:**/*.graphqls",
+    "workspaceContains:**/*.edmx",
+    "onLanguageModelTool:validate_api_metadata",
+    "onCommand:amv.agent.copyMcpConfig",
+    "onCommand:amv.agent.openSettings",
+    "onCommand:amv.agent.copyClineMcpConfig",
+    "onCommand:amv.agent.copyClaudeCodeMcpConfig",
+    "onCommand:amv.agent.showMcpSetupHelp"
+  ],
+  "contributes": {
+    "viewsWelcome": [
+      {
+        "view": "amvPlaygroundView",
+        "contents": "Open a supported API Metadata Validator document to see validation details for the current file."
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "amv.localMcp",
+        "label": "API Metadata Validator"
+      }
+    ],
+    "commands": [
+      {
+        "command": "amv.validateActiveFile",
+        "title": "Validate Active File",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.validateWorkspace",
+        "title": "Validate Open Files",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issues.open",
+        "title": "Open Issue Location",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issues.focus",
+        "title": "Open Details View",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issue.open",
+        "title": "Open Issue",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issue.applyFix",
+        "title": "Apply Fix",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issue.copyMessage",
+        "title": "Copy Issue Message",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issue.copyLocation",
+        "title": "Copy Issue Location",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issue.copyJson",
+        "title": "Copy Issue as JSON",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.issue.openDocs",
+        "title": "Open Issue Documentation",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.file.applyAllFixes",
+        "title": "Apply All Fixes in File",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.rule.applyAllFixes",
+        "title": "Apply All Fixes for Rule",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.workspace.applyAllFixes",
+        "title": "Apply All Fixes in Workspace",
+        "category": "API Metadata Validator"
+      },
+      {
+        "command": "amv.agent.openSettings",
+        "title": "Open Agent Settings",
+        "category": "API Metadata Validator",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "amv.agent.copyMcpConfig",
+        "title": "Copy MCP Config for External Agents",
+        "category": "API Metadata Validator",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "amv.agent.copyClineMcpConfig",
+        "title": "Copy Cline MCP Config",
+        "category": "API Metadata Validator",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "amv.agent.copyClaudeCodeMcpConfig",
+        "title": "Copy Claude Code MCP Config",
+        "category": "API Metadata Validator",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "amv.agent.showMcpSetupHelp",
+        "title": "Show MCP Setup Help",
+        "category": "API Metadata Validator",
+        "icon": "$(question)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "amvSidebar",
+          "title": "API Metadata Validator",
+          "icon": "resources/amv.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "amv",
+          "title": "API Metadata Validator",
+          "icon": "resources/amv.svg"
+        }
+      ]
+    },
+    "views": {
+      "amvSidebar": [
+        {
+          "id": "amvSidebarPlaygroundView",
+          "name": "Details",
+          "contextualTitle": "API Metadata Validator",
+          "icon": "resources/amv.svg",
+          "type": "webview",
+          "when": "config.amv.ui.showActivityBarEntry"
+        }
+      ],
+      "amv": [
+        {
+          "id": "amvPlaygroundView",
+          "name": "Details",
+          "contextualTitle": "API Metadata Validator",
+          "icon": "resources/amv.svg",
+          "type": "webview",
+          "when": "config.amv.ui.showSecondarySidebarEntry"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "amv.agent.openSettings",
+          "when": "view == amvSidebarPlaygroundView",
+          "group": "navigation"
+        },
+        {
+          "command": "amv.agent.openSettings",
+          "when": "view == amvPlaygroundView",
+          "group": "navigation"
+        },
+        {
+          "command": "amv.agent.copyClineMcpConfig",
+          "when": "view == amvSidebarPlaygroundView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "amv.agent.showMcpSetupHelp",
+          "when": "view == amvSidebarPlaygroundView",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "amv.validateActiveFile"
+        },
+        {
+          "command": "amv.validateWorkspace"
+        },
+        {
+          "command": "amv.agent.openSettings"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "API Metadata Validator",
+      "properties": {
+        "amv.ui.showActivityBarEntry": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the API Metadata Validator entry in the VS Code Activity Bar."
+        },
+        "amv.ui.showSecondarySidebarEntry": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the API Metadata Validator entry in the VS Code Secondary Sidebar."
+        },
+        "amv.ui.showStatusBarEntry": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the API Metadata Validator status bar entry."
+        },
+        "amv.agent.exposeMcpToVsCode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Expose the API Metadata Validator MCP server inside VS Code. Disabled by default to avoid duplicate tools next to the native API Metadata Validator language model tool."
+        },
+        "amv.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable API Metadata Validator validation."
+        },
+        "amv.run": {
+          "type": "string",
+          "enum": [
+            "onType",
+            "onSave",
+            "manual"
+          ],
+          "default": "onType",
+          "description": "Run validation on type, on save, or only manually."
+        },
+        "amv.validateLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "yaml",
+            "json",
+            "jsonc",
+            "graphql",
+            "xml"
+          ],
+          "description": "Only validate these VS Code language IDs."
+        },
+        "amv.validateFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/*.yaml",
+            "**/*.yml",
+            "**/*.json",
+            "**/*.jsonc",
+            "**/*.graphql",
+            "**/*.gql",
+            "**/*.graphqls",
+            "**/*.edmx",
+            "!**/node_modules/**",
+            "!**/.amv-vscode-tmp-*"
+          ],
+          "description": "Glob patterns to include/exclude files (supports negative globs starting with '!')."
+        },
+        "amv.rulesetFile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": "sap:core:v1",
+          "description": "Optional ruleset identifier (e.g. sap:core:v1) OR ruleset/config file path (relative to workspace) OR absolute path."
+        },
+        "amv.ruleset.autoDiscover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-discover a ruleset/config file by searching upward from the document folder to the workspace root."
+        },
+        "amv.ruleset.candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".amvrc",
+            ".amvrc.json",
+            ".amvrc.yaml",
+            ".amvrc.yml",
+            ".amv.json",
+            ".amv.yaml",
+            ".amv.yml",
+            "amv.config.js",
+            ".metadata-validator.json",
+            ".metadata-validator.yaml",
+            ".metadata-validator.yml",
+            ".spectral.yaml",
+            ".spectral.yml",
+            ".spectral.json",
+            ".spectral.js",
+            ".spectral.cjs"
+          ],
+          "description": "Candidate ruleset/config filenames to look for when auto-discovery is enabled."
+        },
+        "amv.dependencies.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Best-effort $ref dependency tracking: if a referenced file changes, revalidate the root document."
+        },
+        "amv.maxProblems": {
+          "type": "number",
+          "default": 500,
+          "minimum": 1,
+          "description": "Cap number of problems reported per run."
+        },
+        "amv.validator.distribution": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "internal",
+            "public"
+          ],
+          "default": "auto",
+          "description": "Validator distribution mode. Affects setup hints when validator is missing."
+        },
+        "amv.validator.internalRegistry": {
+          "type": "string",
+          "default": "",
+          "description": "npm registry URL hint used for auto-detection and setup error messages. Leave empty (default) on public projects. Set to your private registry URL to enable internal distribution detection."
+        },
+        "amv.validator.internalPackage": {
+          "type": "string",
+          "default": "@sap/api-metadata-validator",
+          "description": "Validator package used for internal distribution hints and by the workspace validator API loader."
+        },
+        "amv.validator.publicPackage": {
+          "type": "string",
+          "default": "@sap/api-metadata-validator",
+          "description": "Validator package used for public distribution hints and as a fallback for package API resolution."
+        },
+        "amv.validator.packageApiOnlyProfiles": {
+          "type": "array",
+          "scope": "machine",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Profiles that require the installed validator package API and ignore inline profile overrides. An unavailable API produces a diagnostic."
+        },
+        "amv.validator.preferWorkspace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prefer validator installed in the workspace over global install (ESLint-style)."
+        },
+        "amv.validator.failSeverity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "default": "error",
+          "description": "Exit code severity threshold (passed as --fail-severity)."
+        },
+        "amv.validator.ignoreOverrides": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ignore inline overrides inside documents (passed as --ignore-overrides)."
+        },
+        "amv.validator.quiet": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only run/report errors (passed as --quiet)."
+        },
+        "amv.validator.command": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Override validator executable path or command name. If null: auto-resolve workspace->global."
+        },
+        "amv.validator.candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "api-metadata-validator",
+            "metadata-validator",
+            "amv",
+            "spectral"
+          ],
+          "description": "Command candidates tried during auto-resolve (workspace .bin first, then PATH)."
+        },
+        "amv.validator.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "--format",
+            "json",
+            "${file}"
+          ],
+          "description": "CLI args template. Placeholders: ${file}, ${ruleset}."
+        },
+        "amv.validator.mode": {
+          "type": "string",
+          "enum": [
+            "file",
+            "tempFile"
+          ],
+          "default": "tempFile",
+          "description": "file=validate saved file path; tempFile=write current buffer to temp file (works for onType)."
+        },
+        "amv.agent.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable API Metadata Validator agent integrations."
+        },
+        "amv.agent.provider": {
+          "type": "string",
+          "enum": [
+            "none",
+            "openai-compatible",
+            "sap-ai-core"
+          ],
+          "default": "none",
+          "description": "AI provider used for API Metadata Validator AI-powered rules."
+        },
+        "amv.agent.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model name or deployment ID used by the selected provider."
+        },
+        "amv.agent.openAiBaseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com",
+          "description": "Base URL for an OpenAI-compatible API."
+        },
+        "amv.agent.aiCoreResourceGroup": {
+          "type": "string",
+          "default": "default",
+          "description": "SAP AI Core resource group."
+        },
+        "amv.agent.aiCoreApiVersion": {
+          "type": "string",
+          "default": "2024-12-01-preview",
+          "description": "SAP AI Core API version."
+        },
+        "amv.agent.temperature": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Temperature passed to API Metadata Validator AI validation."
+        },
+        "amv.agent.rateLimitRequestsPerMinute": {
+          "type": "number",
+          "default": 60,
+          "minimum": 1,
+          "description": "Optional request limit per minute for API Metadata Validator AI validation."
+        },
+        "amv.agent.enableInEditor": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable API Metadata Validator AI-powered rules during normal editor validation."
+        },
+        "amv.agent.enableInTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable API Metadata Validator AI-powered rules for agent tools and MCP."
+        }
+      }
+    },
+    "languageModelTools": [
+      {
+        "name": "validate_api_metadata",
+        "displayName": "Validate API Metadata",
+        "toolReferenceName": "amvValidate",
+        "icon": "$(checklist)",
+        "userDescription": "Validate API metadata with API Metadata Validator and return structured findings for iterative fixes.",
+        "modelDescription": "Validate API metadata files such as OpenAPI, ORD, AsyncAPI, EDMX, GraphQL, or JSON/YAML API descriptors using SAP API Metadata Validator. Use this tool after creating or editing API metadata. It returns structured validation findings with rule code, severity, message, range, optional JSON path, optional documentation URL, and optional quick-fix suggestion data. Use it to verify that generated API metadata satisfies the configured API Metadata Validator ruleset. Do not use it for arbitrary source code files that are not API metadata.",
+        "canBeReferencedInPrompt": true,
+        "tags": [
+          "validation",
+          "api",
+          "metadata",
+          "openapi",
+          "quality"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filePath": {
+              "type": "string",
+              "description": "Absolute file path of the API metadata file to validate. If omitted, the active editor document is used."
+            },
+            "text": {
+              "type": "string",
+              "description": "Raw API metadata text to validate. When provided, this text is validated instead of reading file content from disk."
+            },
+            "languageId": {
+              "type": "string",
+              "description": "Optional language or format hint for raw text, for example yaml, json, graphql, or xml."
+            },
+            "ruleset": {
+              "type": "string",
+              "description": "Optional API Metadata Validator ruleset id or path. If omitted, the normal API Metadata Validator ruleset resolution is used."
+            },
+            "includeAiRules": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether to include API Metadata Validator AI-powered rules using the configured provider settings."
+            },
+            "maxFindings": {
+              "type": "integer",
+              "default": 50,
+              "description": "Maximum number of findings to return."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "watch": "tsc -b -w",
+    "vscode:prepublish": "npm run build",
+    "test": "npm run build && npm run test:unit:run && npm run test:integration:run",
+    "test:unit": "npm run build && npm run test:unit:run",
+    "test:unit:run": "mocha \"test/unit/**/*.test.js\" --ui tdd --timeout 5000",
+    "test:integration": "npm run build && npm run test:integration:run",
+    "test:integration:run": "vscode-test",
+    "test:coverage": "npm run build && c8 -c .c8rc.json npm run test:unit:run",
+    "test:coverage:check": "npm run build && npm run test:coverage:check:run",
+    "test:coverage:check:run": "c8 -c .c8rc.check.json npm run test:unit:run",
+    "test:ui": "npm run build && npm run test:ui:run",
+    "test:ui:run": "playwright test -c playwright.config.js",
+    "test:ui:headed": "npm run build && playwright test -c playwright.config.js --headed",
+    "test:ui:install": "playwright install chromium",
+    "package:vsix": "vsce package --dependencies -o extension.vsix",
+    "eslint": "eslint . --fix",
+    "eslint:ci": "eslint .",
+    "prettier": "prettier --write \"**/*.{json,yml,yaml,md,js,mjs,ts}\"",
+    "prettier:ci": "prettier --check \"**/*.{json,yml,yaml,md,js,mjs,ts}\"",
+    "format": "npm run prettier && npm run eslint",
+    "format:check": "npm run prettier:ci && npm run eslint:ci"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "minimatch": "^11.0.10",
+    "tmp": "^0.2.3",
+    "vscode-languageclient": "^11.0.1",
+    "vscode-languageserver": "^11.0.1",
+    "vscode-languageserver-textdocument": "^1.0.16",
+    "vscode-uri": "^3.2.0",
+    "which": "^4.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@playwright/test": "1.65.1",
+    "@types/jquery": "4.0.0",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.11.30",
+    "@types/tmp": "0.2.6",
+    "@types/vscode": "^1.106.0",
+    "@types/which": "^3.0.4",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "c8": "^11.0.0",
+    "eslint": "^9.28.0",
+    "globals": "^17.4.0",
+    "mocha": "^10.8.2",
+    "prettier": "^3.8.1",
+    "rc-config-loader": "4.2.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.73.0"
+  },
+  "overrides": {
+    "js-yaml@4": "^4.3.2",
+    "body-parser": "^2.4.0",
+    "fast-uri@3": "^3.1.9",
+    "ip-address": "^10.7.6",
+    "follow-redirects": "^1.16.2",
+    "hono": "^4.13.16",
+    "@hono/node-server": "^2.1.3",
+    "serialize-javascript": "^7.1.1",
+    "minimatch@10": "$minimatch",
+    "diff@7": "8.0.3",
+    "@vscode/test-cli": {
+      "mocha": {
+        "minimatch": "$minimatch"
+      }
+    },
+    "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+    "glob@>=8.0.0 <14.0.6": "14.0.6",
+    "css-what@>=6.0.0 <8.1.0": "8.1.0"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "x-amv-test": "triggerError",
+  "hello": "world"
+}

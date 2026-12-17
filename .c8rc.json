@@ -1,0 +1,15 @@
+{
+  "all": true,
+  "reporter": ["text", "html", "lcov"],
+  "reports-dir": "coverage",
+  "include": ["dist/shared/**/*.js", "dist/server/**/*.js", "dist/client/**/*.js"],
+  "exclude": [
+    "dist/test/**",
+    "dist/client/playground/webviewHtml.js",
+    "dist/client/playground/webviewScript.js",
+    "dist/client/playground/webviewStyles.js",
+    "dist/client/src/playground/webviewHtml.js",
+    "dist/client/src/playground/webviewScript.js",
+    "dist/client/src/playground/webviewStyles.js"
+  ]
+}

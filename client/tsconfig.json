@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "../dist/client.tsbuildinfo",
+    "outDir": "../dist/client",
+    "rootDir": "./src",
+    "module": "commonjs",
+    "target": "ES2020",
+    "esModuleInterop": true,
+    "strict": true,
+    "types": ["node", "vscode"],
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "vscode-languageclient/node": ["./typings/vscode-languageclient-node"]
+    }
+  },
+  "references": [{ "path": "../shared" }],
+  "include": ["src/**/*"]
+}
